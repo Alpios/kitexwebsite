@@ -1,6 +1,6 @@
 import { ProductCategory, Product } from "../types";
 
-export const productCategories: ProductCategory[] = [
+export const productCategories = [
   {
     id: "pneumatic-cylinders-valves",
     slug: "pneumatic-cylinders-valves",
@@ -81,7 +81,14 @@ export const productCategories: ProductCategory[] = [
     image: "/images/products/printing-packaging-spares.jpg",
     iconName: "Printer"
   }
-];
+] as const satisfies readonly ProductCategory[];
+
+export type ProductCategorySlug = (typeof productCategories)[number]["slug"];
+
+export function findProductCategory(value: string | null) {
+  // Accept links created when the RFQ select used titles as its values.
+  return productCategories.find((category) => category.slug === value || category.title === value);
+}
 
 export const sampleProducts: Product[] = [
   {

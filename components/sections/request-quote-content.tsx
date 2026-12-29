@@ -9,18 +9,23 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, ClipboardCopy, Send, MessageCircle, Loader2, AlertCircle } from "lucide-react";
 import { COMPANY, getWhatsAppLink } from "@/constants/company";
-import { productCategories } from "@/data/products";
+import { findProductCategory, productCategories, type ProductCategorySlug } from "@/data/products";
 
 function RequestQuoteForm() {
   const searchParams = useSearchParams();
-  const initialCategory = searchParams.get("category") || "";
+  const initialCategory = findProductCategory(searchParams.get("category"))?.slug ?? "";
 
+  return <QuoteForm key={initialCategory} initialCategory={initialCategory} />;
+}
+
+function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug | "" }) {
+  const [category, setCategory] = React.useState(initialCategory);
+  const categoryTitle = findProductCategory(category)?.title ?? "";
   const [formData, setFormData] = React.useState({
     name: "",
     company: "",
     email: "",
     phone: "",
-    productCategory: initialCategory,
     productName: "",
     partNumber: "",
     manufacturer: "",
@@ -59,20 +64,20 @@ function RequestQuoteForm() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, productCategory: categoryTitle }),
       });
 
       const result = await response.json();
 
       if (response.ok && result.success) {
         setSubmitted(true);
+        setCategory("");
         // Clear form after successful submission
         setFormData({
           name: "",
           company: "",
           email: "",
           phone: "",
-          productCategory: "",
           productName: "",
           partNumber: "",
           manufacturer: "",
@@ -107,7 +112,7 @@ Name: ${formData.name}
 Company Name: ${formData.company}
 Email: ${formData.email}
 Phone: ${formData.phone}
-Product Category: ${formData.productCategory}
+Product Category: ${categoryTitle}
 Product Name: ${formData.productName}
 Part Number: ${formData.partNumber}
 Manufacturer: ${formData.manufacturer}
@@ -286,13 +291,13 @@ Please provide your quotation. Thank you.`;
                     id="productCategory"
                     name="productCategory"
                     disabled={isSubmitting}
-                    value={formData.productCategory}
-                    onChange={handleChange}
+                    value={category}
+                    onChange={(event) => setCategory(findProductCategory(event.target.value)?.slug ?? "")}
                     className="h-10 px-3 border border-border-light rounded-sm text-sm focus:outline-none focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                   >
                     <option value="">Select a Category (Optional)</option>
                     {productCategories.map((cat) => (
-                      <option key={cat.id} value={cat.title}>
+                      <option key={cat.slug} value={cat.slug}>
                         {cat.title}
                       </option>
                     ))}

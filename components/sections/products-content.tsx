@@ -159,7 +159,7 @@ export function ProductsContent() {
       </Section>
 
       {/* 3. Merged Premium Product Catalog Grid Section */}
-      <Section variant="secondary" padding="lg" id="catalog" className="bg-secondary-bg border-t border-border-light">
+      <Section variant="secondary" padding="lg" id="catalog" className="scroll-mt-24 bg-secondary-bg border-t border-border-light">
         <Container>
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
             <span className="text-xs font-bold tracking-wider uppercase text-primary px-3 py-1 bg-blue-50 border border-blue-100 rounded-sm">
@@ -181,12 +181,13 @@ export function ProductsContent() {
               return (
                 <motion.div
                   key={item.id}
+                  id={item.slug}
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.4, delay: 0.02 * idx }}
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                  className="flex group"
+                  className="flex group scroll-mt-24"
                 >
                   <Card className="flex flex-col flex-1 border border-border-light shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden bg-white rounded-sm h-full">
                     
