@@ -11,6 +11,21 @@ import { CheckCircle2, ClipboardCopy, Send, MessageCircle, Loader2, AlertCircle 
 import { COMPANY, getWhatsAppLink } from "@/constants/company";
 import { findProductCategory, productCategories, type ProductCategorySlug } from "@/data/products";
 
+const emptyQuote = {
+  name: "",
+  company: "",
+  email: "",
+  phone: "",
+  productName: "",
+  partNumber: "",
+  manufacturer: "",
+  machineModel: "",
+  quantity: "1",
+  partDetails: "",
+};
+
+const deliveryError = "Unable to submit your quotation request. Please try again later or contact us via WhatsApp.";
+
 function RequestQuoteForm() {
   const searchParams = useSearchParams();
   const initialCategory = findProductCategory(searchParams.get("category"))?.slug ?? "";
@@ -21,38 +36,44 @@ function RequestQuoteForm() {
 function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug | "" }) {
   const [category, setCategory] = React.useState(initialCategory);
   const categoryTitle = findProductCategory(category)?.title ?? "";
-  const [formData, setFormData] = React.useState({
-    name: "",
-    company: "",
-    email: "",
-    phone: "",
-    productName: "",
-    partNumber: "",
-    manufacturer: "",
-    machineModel: "",
-    quantity: "1",
-    partDetails: "",
-  });
+  const [formData, setFormData] = React.useState(emptyQuote);
 
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [submitted, setSubmitted] = React.useState(false);
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
+  const nameInput = React.useRef<HTMLInputElement>(null);
+  const successHeading = React.useRef<HTMLHeadingElement>(null);
+  const deliveryFeedback = React.useRef<HTMLDivElement>(null);
+  const restarting = React.useRef(false);
+
+  React.useEffect(() => {
+    if (submitted) {
+      successHeading.current?.focus();
+    } else if (errorMessage) {
+      deliveryFeedback.current?.focus();
+    } else if (restarting.current) {
+      restarting.current = false;
+      nameInput.current?.focus();
+    }
+  }, [submitted, errorMessage]);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
 
-    // Client-side validation
-    if (!formData.name.trim()) {
-      setErrorMessage("Please enter your Full Name.");
-      return;
-    }
-    if (!formData.email.trim()) {
-      setErrorMessage("Please enter your Work Email.");
-      return;
-    }
+    const errors: Record<string, string> = {};
+    if (!formData.name.trim()) errors.name = "Please enter your full name.";
     if (!formData.partDetails.trim()) {
-      setErrorMessage("Please enter your Spare Parts Details or additional requirements.");
+      errors.partDetails = "Please enter your spare parts details or additional requirements.";
+    }
+    setFieldErrors(errors);
+
+    const firstInvalidField = Object.keys(errors)[0];
+    if (firstInvalidField) {
+      const control = e.currentTarget.elements.namedItem(firstInvalidField);
+      if (control instanceof HTMLElement) control.focus();
       return;
     }
 
@@ -72,37 +93,42 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
       if (response.ok && result.success) {
         setSubmitted(true);
         setCategory("");
-        // Clear form after successful submission
-        setFormData({
-          name: "",
-          company: "",
-          email: "",
-          phone: "",
-          productName: "",
-          partNumber: "",
-          manufacturer: "",
-          machineModel: "",
-          quantity: "1",
-          partDetails: "",
-        });
+        setFormData(emptyQuote);
       } else {
-        setErrorMessage(
-          result.message || "Unable to submit your quotation request. Please try again later or contact us via WhatsApp."
-        );
+        setErrorMessage(result.message || deliveryError);
       }
     } catch {
-      setErrorMessage("Unable to submit your quotation request. Please try again later or contact us via WhatsApp.");
+      setErrorMessage(deliveryError);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setFieldErrors((prev) => prev[name] ? { ...prev, [name]: "" } : prev);
   };
+
+  function handleInvalid(event: React.FormEvent<HTMLFormElement>) {
+    const field = event.target;
+    if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+      const { name, validationMessage } = field;
+      setFieldErrors((prev) => ({ ...prev, [name]: validationMessage }));
+    }
+  }
+
+  function fieldFeedback(name: string) {
+    return fieldErrors[name] && (
+      <p id={`${name}-error`} className="text-sm text-red-700">{fieldErrors[name]}</p>
+    );
+  }
+
+  function validationAttributes(name: string) {
+    return fieldErrors[name] ? { "aria-invalid": true, "aria-describedby": `${name}-error` } : {};
+  }
 
   const whatsappMessage = `Hello ${COMPANY.name},
 
@@ -145,25 +171,27 @@ Please provide your quotation. Thank you.`;
       </CardHeader>
 
       <CardContent>
-        {/* ARIA Live Status Messages */}
-        <div aria-live="polite" className="sr-only">
+        <div role="status" className="sr-only">
           {isSubmitting && "Submitting Request..."}
-          {submitted && "Your Request for Quotation has been submitted successfully."}
-          {errorMessage && errorMessage}
         </div>
 
         {submitted ? (
           <div className="text-center py-10 flex flex-col items-center gap-4">
-            <CheckCircle2 className="size-16 text-green-500 animate-bounce" />
-            <h3 className="text-xl font-bold text-foreground">✓ Thank you</h3>
-            <p className="text-sm text-gray-600 max-w-md leading-relaxed font-sans">
+            <CheckCircle2 className="size-16 text-green-500" aria-hidden="true" />
+            <h3 ref={successHeading} tabIndex={-1} aria-describedby="rfq-confirmation" className="text-xl font-bold text-foreground">
+              Thank you
+            </h3>
+            <p id="rfq-confirmation" className="text-sm text-gray-600 max-w-md leading-relaxed font-sans">
               Your Request for Quotation has been submitted successfully. Our sales team will contact you shortly.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-4">
               <Button
                 variant="outline"
-                onClick={() => setSubmitted(false)}
+                onClick={() => {
+                  restarting.current = true;
+                  setSubmitted(false);
+                }}
                 className="bg-white"
               >
                 Submit Another Inquiry
@@ -181,13 +209,19 @@ Please provide your quotation. Thank you.`;
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-6 font-sans">
+          <form onSubmit={handleSubmit} onInvalid={handleInvalid} className="space-y-6 font-sans">
             {/* Error State Display Banner */}
             {errorMessage && (
-              <div className="p-4 bg-red-50 border border-red-200 rounded-sm text-red-700 text-xs sm:text-sm flex items-start gap-3">
+              <div
+                ref={deliveryFeedback}
+                tabIndex={-1}
+                role="group"
+                aria-labelledby="rfq-delivery-error"
+                className="p-4 bg-red-50 border border-red-200 rounded-sm text-red-700 text-xs sm:text-sm flex items-start gap-3"
+              >
                 <AlertCircle className="size-5 text-red-600 shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <p className="font-bold">{errorMessage}</p>
+                  <p id="rfq-delivery-error" className="font-bold">{errorMessage}</p>
                   <p className="text-xs text-red-600">
                     If email submission persists in error, please use our direct{" "}
                     <a
@@ -211,19 +245,23 @@ Please provide your quotation. Thank you.`;
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="name" className="text-xs font-bold text-gray-700 uppercase">
-                    Full Name <span className="text-red-500">*</span>
+                    Full Name <span aria-hidden="true" className="text-red-700">*</span>
                   </label>
                   <input
+                    ref={nameInput}
                     type="text"
                     id="name"
+                    autoComplete="name"
+                    {...validationAttributes("name")}
                     name="name"
                     required
                     disabled={isSubmitting}
                     value={formData.name}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:outline-none focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="John Doe"
                   />
+                  {fieldFeedback("name")}
                 </div>
 
                 <div className="flex flex-col gap-1.5">
@@ -233,30 +271,34 @@ Please provide your quotation. Thank you.`;
                   <input
                     type="text"
                     id="company"
+                    autoComplete="organization"
                     name="company"
                     disabled={isSubmitting}
                     value={formData.company}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:outline-none focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="Industrial Solutions Co."
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="email" className="text-xs font-bold text-gray-700 uppercase">
-                    Work Email <span className="text-red-500">*</span>
+                    Work Email <span aria-hidden="true" className="text-red-700">*</span>
                   </label>
                   <input
                     type="email"
                     id="email"
+                    autoComplete="email"
+                    {...validationAttributes("email")}
                     name="email"
                     required
                     disabled={isSubmitting}
                     value={formData.email}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:outline-none focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="procurement@company.com"
                   />
+                  {fieldFeedback("email")}
                 </div>
 
                 <div className="flex flex-col gap-1.5">
@@ -266,11 +308,12 @@ Please provide your quotation. Thank you.`;
                   <input
                     type="tel"
                     id="phone"
+                    autoComplete="tel"
                     name="phone"
                     disabled={isSubmitting}
                     value={formData.phone}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:outline-none focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder={COMPANY.whatsappDisplay}
                   />
                 </div>
@@ -293,7 +336,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={category}
                     onChange={(event) => setCategory(findProductCategory(event.target.value)?.slug ?? "")}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:outline-none focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                   >
                     <option value="">Select a Category (Optional)</option>
                     {productCategories.map((cat) => (
@@ -315,7 +358,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.productName}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:outline-none focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="e.g. Ball Bearing, Pneumatic Cylinder"
                   />
                 </div>
@@ -331,7 +374,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.partNumber}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:outline-none focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="e.g. 6204-2RSH, DSBC-50-100"
                   />
                 </div>
@@ -347,7 +390,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.manufacturer}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:outline-none focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="e.g. SKF, Festo, Siemens"
                   />
                 </div>
@@ -363,7 +406,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.machineModel}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:outline-none focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="e.g. Heidelberg Speedmaster XL 106"
                   />
                 </div>
@@ -375,34 +418,38 @@ Please provide your quotation. Thank you.`;
                   <input
                     type="number"
                     id="quantity"
+                    {...validationAttributes("quantity")}
                     name="quantity"
                     min="1"
                     disabled={isSubmitting}
                     value={formData.quantity}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:outline-none focus:border-primary bg-white text-foreground w-full"
+                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground w-full"
                   />
+                  {fieldFeedback("quantity")}
                 </div>
               </div>
             </div>
 
             {/* Additional Notes Group */}
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-primary border-b border-gray-100 pb-2 mb-4">
-                3. Additional Requirements &amp; Part Details <span className="text-red-500">*</span>
-              </h4>
+              <label htmlFor="partDetails" className="block text-xs font-bold uppercase tracking-wider text-primary border-b border-gray-100 pb-2 mb-4">
+                3. Additional Requirements &amp; Part Details <span aria-hidden="true" className="text-red-700">*</span>
+              </label>
               <div className="flex flex-col gap-1.5">
                 <textarea
                   id="partDetails"
+                  {...validationAttributes("partDetails")}
                   name="partDetails"
                   required
                   disabled={isSubmitting}
                   value={formData.partDetails}
                   onChange={handleChange}
                   rows={5}
-                  className="p-3 border border-border-light rounded-sm text-sm focus:outline-none focus:border-primary bg-white text-foreground resize-none disabled:bg-gray-100"
+                  className="p-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground resize-none disabled:bg-gray-100"
                   placeholder="Describe your required spare parts, specifications, dimensional details, or urgent delivery requirements..."
                 />
+                {fieldFeedback("partDetails")}
               </div>
             </div>
 
