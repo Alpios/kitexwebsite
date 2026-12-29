@@ -24,7 +24,7 @@ export function ScrollToTop() {
     document.getElementById("main-content")?.focus({ preventScroll: true });
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   };
 
@@ -37,7 +37,7 @@ export function ScrollToTop() {
       className="fixed bottom-6 left-6 z-40 flex items-center justify-center size-12 rounded-sm bg-white text-foreground border border-border-light shadow-md hover:shadow-lg hover:bg-gray-50 active:scale-95 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
       aria-label="Scroll to top of page"
     >
-      <ArrowUp className="size-5 text-gray-700 animate-pulse" />
+      <ArrowUp className="size-5 text-gray-700" aria-hidden="true" />
     </button>
   );
 }

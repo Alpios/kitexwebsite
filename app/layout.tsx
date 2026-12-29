@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FloatingUtilities } from "@/components/layout/floating-utilities";
+import { MotionPreference } from "@/components/layout/motion-preference";
 import "./globals.css";
 
 const inter = localFont({
@@ -72,7 +73,9 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <Header />
-        <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col">{children}</main>
+        <MotionPreference>
+          <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col">{children}</main>
+        </MotionPreference>
         <Footer />
         <FloatingUtilities />
       </body>

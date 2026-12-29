@@ -33,14 +33,15 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "fixed bottom-6 right-6 z-40 flex items-center justify-center size-14 rounded-full bg-whatsapp text-white shadow-lg hover:shadow-xl hover:bg-whatsapp-hover active:scale-95 transition-all duration-300 group focus-visible:outline-2 focus-visible:outline-offset-4 animate-bounce",
+        "fixed bottom-6 right-6 z-40 flex items-center justify-center size-14 rounded-full bg-whatsapp text-white shadow-lg hover:shadow-xl hover:bg-whatsapp-hover motion-safe:active:scale-95 transition-colors duration-300 group focus-visible:outline-2 focus-visible:outline-offset-4",
         className
       )}
       aria-label={`Chat with ${COMPANY.name} on WhatsApp`}
     >
       {/* WhatsApp SVG Icon */}
       <svg
-        className="size-7 fill-current group-hover:scale-110 transition-transform duration-300"
+        className="size-7 fill-current motion-safe:group-hover:scale-110 transition-transform duration-300"
+        aria-hidden="true"
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
       >

@@ -54,3 +54,13 @@ body {
   box-shadow: var(--shadow-md);
   border-bottom: 1px solid var(--border-light);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

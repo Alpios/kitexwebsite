@@ -462,7 +462,7 @@ Please provide your quotation. Thank you.`;
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="size-4 animate-spin" />
+                    <Loader2 className="size-4 motion-safe:animate-spin" aria-hidden="true" />
                     <span>Submitting Request...</span>
                   </>
                 ) : (
