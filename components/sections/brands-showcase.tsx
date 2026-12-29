@@ -34,10 +34,10 @@ export function BrandsShowcase() {
               className="flex group"
             >
               <Card className="flex flex-col items-center justify-center p-6 w-full text-center border border-border-light bg-white hover:border-primary/20 hover:shadow-md transition-all duration-200">
-                <span className="text-xl font-extrabold tracking-wider text-gray-400 group-hover:text-primary transition-colors duration-300 select-none uppercase font-sans">
+                <span className="text-xl font-extrabold tracking-wider text-gray-600 group-hover:text-primary transition-colors duration-300 select-none uppercase font-sans">
                   {brand.logoText}
                 </span>
-                <span className="text-[9px] text-gray-400 font-semibold mt-1">
+                <span className="text-[9px] text-gray-600 font-semibold mt-1">
                   {brand.name}
                 </span>
               </Card>
@@ -53,7 +53,7 @@ export function BrandsShowcase() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="text-center max-w-3xl mx-auto mb-16 px-4"
         >
-          <p className="text-[11px] text-gray-400 italic leading-relaxed">
+          <p className="text-[11px] text-gray-600 italic leading-relaxed">
             Brand names, logos, and trademarks are used only to indicate compatibility and application. KITEX TRADING supplies genuine and compatible spare parts based on customer requirements and is not an authorized distributor or dealer for these manufacturers unless explicitly stated.
           </p>
         </motion.div>

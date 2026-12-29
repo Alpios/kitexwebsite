@@ -52,7 +52,7 @@ export default function ServicesPage() {
                     {service.fullDescription}
                   </p>
                   <div className="border-t border-border-light/50 pt-4">
-                    <div className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Key Features:</div>
+                    <div className="text-xs font-bold text-gray-600 uppercase tracking-wider mb-3">Key Features:</div>
                     <ul className="space-y-2 text-sm text-gray-700">
                       {service.features.map((feature, idx) => (
                         <li key={idx} className="flex items-start gap-2">

@@ -69,14 +69,14 @@ export default function ContactPage() {
 
                 <Card>
                   <CardContent className="pt-6 flex flex-col gap-3">
-                    <MessageCircle className="size-6 text-[#25D366]" />
+                    <MessageCircle className="size-6 text-whatsapp" />
                     <h3 className="font-bold text-sm text-foreground">WhatsApp Instant Chat</h3>
                     <a
                       href={getWhatsAppLink()}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Chat with ${COMPANY.name} on WhatsApp`}
-                      className="text-xs font-bold text-[#25D366] hover:underline"
+                      className="text-xs font-bold text-whatsapp hover:underline"
                     >
                       {COMPANY.whatsappDisplay}
                     </a>
@@ -137,7 +137,7 @@ export default function ContactPage() {
                     </div>
 
                     <div className="flex items-start gap-3">
-                      <MessageCircle className="size-5 text-[#25D366] shrink-0 mt-0.5" />
+                      <MessageCircle className="size-5 text-whatsapp shrink-0 mt-0.5" />
                       <div>
                         <strong className="block text-foreground text-xs font-bold uppercase tracking-wider mb-0.5">WhatsApp</strong>
                         <a
@@ -145,7 +145,7 @@ export default function ContactPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Chat with ${COMPANY.name} on WhatsApp`}
-                          className="text-gray-600 hover:text-[#25D366] transition-colors"
+                          className="text-gray-600 hover:text-whatsapp transition-colors"
                         >
                           {COMPANY.whatsappDisplay}
                         </a>

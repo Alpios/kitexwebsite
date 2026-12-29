@@ -22,7 +22,7 @@ export function Footer() {
             <p className="text-sm text-gray-400 leading-relaxed max-w-sm">
               Established in Doha, Qatar, {COMPANY.name} is a premium supplier of industrial spare parts. With over 25 years of technical expertise, we supply genuine products to support industrial infrastructure.
             </p>
-            <div className="text-xs text-gray-500 flex flex-col gap-1.5 pt-2">
+            <div className="text-xs text-gray-400 flex flex-col gap-1.5 pt-2">
               <div className="flex items-center gap-1.5">
                 <ShieldCheck className="size-4 text-primary shrink-0" />
                 <span>Over 25 Years of Engineering & Sourcing Expertise</span>
@@ -97,8 +97,8 @@ export function Footer() {
               </li>
               <li className="border-t border-gray-800 pt-3 mt-1">
                 <div className="text-xs font-semibold text-white uppercase tracking-wider mb-1">Business Hours:</div>
-                <div className="text-xs text-gray-500">Sat – Thu: 8:00 AM – 5:30 PM</div>
-                <div className="text-xs text-gray-500">Friday: Closed</div>
+                <div className="text-xs text-gray-400">Sat – Thu: 8:00 AM – 5:30 PM</div>
+                <div className="text-xs text-gray-400">Friday: Closed</div>
               </li>
             </ul>
           </div>
@@ -106,7 +106,7 @@ export function Footer() {
       </div>
 
       {/* Sub Footer */}
-      <div className="py-6 bg-gray-950 text-xs text-gray-500">
+      <div className="py-6 bg-gray-950 text-xs text-gray-400">
         <Container className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             &copy; {currentYear} {COMPANY.name}. All rights reserved.

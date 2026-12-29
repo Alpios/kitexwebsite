@@ -33,7 +33,7 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "fixed bottom-6 right-6 z-40 flex items-center justify-center size-14 rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl hover:bg-[#20ba5a] active:scale-95 transition-all duration-300 group focus-visible:outline-2 focus-visible:outline-offset-4 animate-bounce",
+        "fixed bottom-6 right-6 z-40 flex items-center justify-center size-14 rounded-full bg-whatsapp text-white shadow-lg hover:shadow-xl hover:bg-whatsapp-hover active:scale-95 transition-all duration-300 group focus-visible:outline-2 focus-visible:outline-offset-4 animate-bounce",
         className
       )}
       aria-label={`Chat with ${COMPANY.name} on WhatsApp`}

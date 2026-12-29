@@ -64,7 +64,7 @@ export default function BrandsPage() {
                     </div>
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-gray-100/50">
-                      <span className="text-2xl font-black text-gray-400 tracking-widest select-none">
+                      <span className="text-2xl font-black text-gray-600 tracking-widest select-none">
                         {brand.logoText}
                       </span>
                     </div>
@@ -103,7 +103,7 @@ export default function BrandsPage() {
 
           {/* Compliance Trademark Disclaimer */}
           <div className="mt-16 text-center max-w-4xl mx-auto border-t border-border-light pt-8">
-            <p className="text-xs text-gray-400 leading-relaxed font-sans">
+            <p className="text-xs text-gray-600 leading-relaxed font-sans">
               All trademarks, brand names, and logos are the property of their respective owners. KITEX TRADING is an independent supplier and is not an authorized distributor or representative of the brands displayed unless explicitly stated.
             </p>
           </div>

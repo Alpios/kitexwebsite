@@ -91,7 +91,7 @@ export function FinalCTA() {
                       <MapPin className="size-4.5" />
                     </div>
                     <div className="space-y-0.5">
-                      <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Business Location</div>
+                      <div className="text-[10px] text-gray-600 font-bold uppercase tracking-wider">Business Location</div>
                       <div className="text-sm font-bold text-gray-900">Doha, Qatar</div>
                     </div>
                   </div>
@@ -101,7 +101,7 @@ export function FinalCTA() {
                       <Clock className="size-4.5" />
                     </div>
                     <div className="space-y-0.5">
-                      <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Business Hours</div>
+                      <div className="text-[10px] text-gray-600 font-bold uppercase tracking-wider">Business Hours</div>
                       <div className="text-sm font-bold text-gray-900">Sunday – Thursday</div>
                     </div>
                   </div>
@@ -111,7 +111,7 @@ export function FinalCTA() {
                       <ShieldCheck className="size-4.5" />
                     </div>
                     <div className="space-y-0.5">
-                      <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Direct Phone & WhatsApp</div>
+                      <div className="text-[10px] text-gray-600 font-bold uppercase tracking-wider">Direct Phone & WhatsApp</div>
                       <div className="text-xs text-gray-700 font-bold font-sans">{COMPANY.whatsappDisplay}</div>
                     </div>
                   </div>
@@ -140,7 +140,7 @@ export function FinalCTA() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Chat with ${COMPANY.name} on WhatsApp`}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold rounded-sm shadow-md transition-colors text-sm"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-whatsapp hover:bg-whatsapp-hover text-white font-bold rounded-sm shadow-md transition-colors text-sm"
               >
                 <MessageCircle className="size-4 shrink-0" />
                 <span>WhatsApp Quote</span>

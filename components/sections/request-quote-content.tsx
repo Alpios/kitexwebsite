@@ -163,7 +163,7 @@ Please provide your quotation. Thank you.`;
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Chat with ${COMPANY.name} on WhatsApp`}
-          className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold rounded-sm shadow-sm transition-colors text-xs shrink-0"
+          className="inline-flex items-center gap-2 px-3.5 py-2 bg-whatsapp hover:bg-whatsapp-hover text-white font-bold rounded-sm shadow-sm transition-colors text-xs shrink-0"
         >
           <MessageCircle className="size-4" />
           <span>Instant WhatsApp Quote</span>
@@ -201,7 +201,7 @@ Please provide your quotation. Thank you.`;
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Chat with ${COMPANY.name} on WhatsApp`}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold rounded-sm text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-whatsapp hover:bg-whatsapp-hover text-white font-bold rounded-sm text-sm transition-colors"
               >
                 <MessageCircle className="size-4" />
                 <span>Contact via WhatsApp</span>
