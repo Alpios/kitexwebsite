@@ -16,10 +16,20 @@ const navigationLinks = [
   { label: "Request Quote", href: "/request-quote" },
 ];
 
+const wordmark = (
+  <span className="flex items-center font-sans tracking-tight">
+    <span className="text-2xl font-black text-primary tracking-tight">KITEX</span>
+    <span className="text-2xl font-semibold text-foreground ml-1">TRADING</span>
+  </span>
+);
+
 export function Header() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = React.useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+  const menu = React.useRef<HTMLDialogElement>(null);
+  const trigger = React.useRef<HTMLButtonElement>(null);
+  const closeButton = React.useRef<HTMLButtonElement>(null);
 
   // Monitor scroll to add shadow/border
   React.useEffect(() => {
@@ -31,7 +41,7 @@ export function Header() {
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     // Initial check
     handleScroll();
 
@@ -40,17 +50,41 @@ export function Header() {
     };
   }, []);
 
-  // Lock scroll when mobile menu is open
   React.useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    if (!isMobileMenuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) menu.current?.close();
+    };
+    desktop.addEventListener("change", closeOnDesktop);
     return () => {
-      document.body.style.overflow = "unset";
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.body.style.overflow = previousOverflow;
     };
   }, [isMobileMenuOpen]);
+
+  function openMenu() {
+    menu.current?.showModal();
+    setIsMobileMenuOpen(true);
+    closeButton.current?.focus();
+  }
+
+  function keepFocusInMenu(event: React.KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== "Tab") return;
+    const controls = event.currentTarget.querySelectorAll<HTMLElement>("a[href], button");
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 
   return (
     <header
@@ -66,20 +100,18 @@ export function Header() {
           className="flex items-center gap-2 group focus-visible:outline-2"
           aria-label="KITEX TRADING Home"
         >
-          <div className="flex items-center font-sans tracking-tight">
-            <span className="text-2xl font-black text-primary tracking-tight">KITEX</span>
-            <span className="text-2xl font-semibold text-foreground ml-1">TRADING</span>
-          </div>
+          {wordmark}
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
           {navigationLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "text-sm font-semibold tracking-wide transition-colors relative py-1 hover:text-primary focus-visible:outline-2",
                   isActive ? "text-primary" : "text-gray-600"
@@ -104,37 +136,59 @@ export function Header() {
 
         {/* Mobile Menu Button */}
         <button
+          ref={trigger}
           type="button"
-          className="lg:hidden p-2 text-foreground focus-visible:outline-2 rounded-sm"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="lg:hidden grid size-11 place-items-center text-foreground focus-visible:outline-2 rounded-sm"
+          onClick={openMenu}
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-menu"
-          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-haspopup="dialog"
+          aria-label="Open menu"
         >
-          {isMobileMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+          <Menu className="size-6" aria-hidden="true" />
         </button>
       </Container>
 
       {/* Mobile Drawer Menu */}
-      {isMobileMenuOpen && (
-        <div
-          id="mobile-menu"
-          className="fixed inset-x-0 top-[57px] bottom-0 z-40 bg-white border-t border-border-light lg:hidden flex flex-col justify-between"
-          role="dialog"
-          aria-modal="true"
-        >
-          <nav className="flex flex-col p-6 space-y-4 overflow-y-auto">
+      <dialog
+        ref={menu}
+        id="mobile-menu"
+        aria-label="Site navigation"
+        className="fixed inset-0 m-0 h-dvh w-full max-h-none max-w-none overflow-hidden bg-white p-0 text-foreground"
+        onKeyDown={keepFocusInMenu}
+        onClose={() => {
+          setIsMobileMenuOpen(false);
+          trigger.current?.focus({ preventScroll: true });
+        }}
+      >
+        <div className="flex h-full flex-col">
+          <Container className="flex shrink-0 items-center justify-between border-b border-border-light py-2">
+            <Link href="/" aria-label="KITEX TRADING Home" onNavigate={() => menu.current?.close()}>
+              {wordmark}
+            </Link>
+            <button
+              ref={closeButton}
+              type="button"
+              aria-label="Close menu"
+              className="grid size-11 place-items-center rounded-sm"
+              onClick={() => menu.current?.close()}
+            >
+              <X className="size-6" aria-hidden="true" />
+            </button>
+          </Container>
+          <nav aria-label="Mobile navigation" className="flex flex-1 flex-col gap-4 overflow-y-auto p-6">
             {navigationLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "text-lg font-bold py-2 border-b border-border-light/40 transition-colors focus-visible:outline-2",
+                    "min-h-11 shrink-0 text-lg font-bold py-2 border-b border-border-light/40 transition-colors focus-visible:outline-2",
                     isActive ? "text-primary border-primary/20" : "text-foreground"
                   )}
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onNavigate={() => menu.current?.close()}
                 >
                   {link.label}
                 </Link>
@@ -142,21 +196,20 @@ export function Header() {
             })}
           </nav>
 
-          <div className="p-6 border-t border-border-light bg-secondary-bg flex flex-col gap-4">
-            <Button
+          <div className="shrink-0 p-6 border-t border-border-light bg-secondary-bg flex flex-col gap-4">
+            <Link
               href="/request-quote"
-              size="lg"
-              className="w-full text-center"
-              onClick={() => setIsMobileMenuOpen(false)}
+              className="flex h-12 w-full items-center justify-center rounded-md bg-primary px-6 text-base font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover"
+              onNavigate={() => menu.current?.close()}
             >
               Request Quote
-            </Button>
+            </Link>
             <div className="text-center text-xs text-gray-500">
               KITEX TRADING • Doha, Qatar
             </div>
           </div>
         </div>
-      )}
+      </dialog>
     </header>
   );
 }
