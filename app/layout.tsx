@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { WhatsAppButton } from "@/components/layout/whatsapp-button";
-import { ScrollToTop } from "@/components/layout/scroll-to-top";
+import { FloatingUtilities } from "@/components/layout/floating-utilities";
 import "./globals.css";
 
 const inter = localFont({
@@ -73,12 +72,9 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <Header />
-        <main className="flex-1 flex flex-col">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1 flex flex-col">{children}</main>
         <Footer />
-        
-        {/* Floating Utilities */}
-        <WhatsAppButton />
-        <ScrollToTop />
+        <FloatingUtilities />
       </body>
     </html>
   );

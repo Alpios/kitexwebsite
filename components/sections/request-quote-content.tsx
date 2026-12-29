@@ -492,7 +492,7 @@ export function RequestQuoteContent() {
         ]}
       />
 
-      <Section variant="default" padding="md">
+      <Section variant="default" padding="md" data-clear-floating-controls>
         <Container className="max-w-3xl">
           <React.Suspense
             fallback={

@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { ArrowUp } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = React.useState(false);
@@ -16,11 +15,13 @@ export function ScrollToTop() {
       }
     };
 
-    window.addEventListener("scroll", toggleVisibility);
+    window.addEventListener("scroll", toggleVisibility, { passive: true });
+    toggleVisibility();
     return () => window.removeEventListener("scroll", toggleVisibility);
   }, []);
 
   const scrollToTop = () => {
+    document.getElementById("main-content")?.focus({ preventScroll: true });
     window.scrollTo({
       top: 0,
       behavior: "smooth",
@@ -33,9 +34,7 @@ export function ScrollToTop() {
     <button
       onClick={scrollToTop}
       type="button"
-      className={cn(
-        "fixed bottom-6 left-6 z-40 flex items-center justify-center size-12 rounded-sm bg-white text-foreground border border-border-light shadow-md hover:shadow-lg hover:bg-gray-50 active:scale-95 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
-      )}
+      className="fixed bottom-6 left-6 z-40 flex items-center justify-center size-12 rounded-sm bg-white text-foreground border border-border-light shadow-md hover:shadow-lg hover:bg-gray-50 active:scale-95 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2"
       aria-label="Scroll to top of page"
     >
       <ArrowUp className="size-5 text-gray-700 animate-pulse" />

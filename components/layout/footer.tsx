@@ -9,7 +9,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-900 text-gray-400 border-t border-gray-800 font-sans mt-auto">
+    <footer data-clear-floating-controls className="bg-gray-900 text-gray-400 border-t border-gray-800 font-sans mt-auto">
       {/* Main Footer Links */}
       <div className="py-16 border-b border-gray-800">
         <Container className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">

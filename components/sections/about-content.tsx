@@ -224,7 +224,7 @@ export function AboutContent() {
               </ul>
 
               <div className="pt-4">
-                <Button href="/products" size="lg" variant="outline">
+                <Button href="/products" size="lg" variant="outline" className="h-auto min-h-12 max-w-full whitespace-normal py-2 text-center">
                   Learn More About Our Products
                   <ArrowRight className="size-4 ml-1.5" />
                 </Button>
