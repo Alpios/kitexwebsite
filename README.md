@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This site loads Inter locally with `next/font/local`. The WOFF2 comes from the [Google Fonts copy of Inter](https://github.com/google/fonts/tree/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/inter), with optical size fixed at its default (14) and the full 100–900 weight range. The [SIL Open Font License](app/fonts/Inter-OFL.txt) ships with the font.
 
 ## Learn More
 
