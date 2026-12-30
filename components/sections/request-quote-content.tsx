@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -24,7 +25,7 @@ const emptyQuote = {
   partDetails: "",
 };
 
-const deliveryError = "Unable to submit your quotation request. Please try again later or contact us via WhatsApp.";
+const deliveryError = "Unable to submit your quotation request. Please try again later or continue in WhatsApp below.";
 
 function RequestQuoteForm() {
   const searchParams = useSearchParams();
@@ -42,6 +43,8 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
   const [submitted, setSubmitted] = React.useState(false);
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
 
+  const [whatsappHref, setWhatsAppHref] = React.useState<string | null>(null);
+  const whatsappFallback = React.useRef<HTMLAnchorElement>(null);
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
   const nameInput = React.useRef<HTMLInputElement>(null);
   const successHeading = React.useRef<HTMLHeadingElement>(null);
@@ -59,9 +62,14 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
     }
   }, [submitted, errorMessage]);
 
+  React.useEffect(() => {
+    if (whatsappHref) whatsappFallback.current?.focus();
+  }, [whatsappHref]);
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
+    if (isSubmitting) return;
 
     const errors: Record<string, string> = {};
     if (!formData.name.trim()) errors.name = "Please enter your full name.";
@@ -77,6 +85,40 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
       return;
     }
 
+    if ((e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "whatsapp") {
+      const entries = [
+        ["Name", formData.name],
+        ["Company", formData.company],
+        ["Email", formData.email],
+        ["Phone", formData.phone],
+        ["Product category", categoryTitle],
+        ["Product name", formData.productName],
+        ["Part number", formData.partNumber],
+        ["Manufacturer", formData.manufacturer],
+        ["Machine model", formData.machineModel],
+        ["Quantity", formData.quantity || "1"],
+      ];
+      const lines = entries
+        .filter(([, value]) => value.trim())
+        .map(([label, value]) => `${label}: ${value.trim()}`);
+      const message = [
+        `Hello ${COMPANY.name}, I would like a quotation for industrial spare parts.`,
+        lines.join("\n"),
+        `Requirements:\n${formData.partDetails.trim()}`,
+      ].join("\n\n");
+      const href = getWhatsAppLink(message);
+      if (href.length > 4000) {
+        setErrorMessage("This enquiry is too long for a WhatsApp draft. Send it by email or shorten the details.");
+        return;
+      }
+
+      window.open(href, "_blank", "noopener,noreferrer");
+      if (href === whatsappHref) whatsappFallback.current?.focus();
+      setWhatsAppHref(href);
+      return;
+    }
+
+    setWhatsAppHref(null);
     setIsSubmitting(true);
 
     try {
@@ -108,6 +150,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+    setWhatsAppHref(null);
     setFormData((prev) => ({ ...prev, [name]: value }));
     setFieldErrors((prev) => prev[name] ? { ...prev, [name]: "" } : prev);
   };
@@ -130,26 +173,6 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
     return fieldErrors[name] ? { "aria-invalid": true, "aria-describedby": `${name}-error` } : {};
   }
 
-  const whatsappMessage = `Hello ${COMPANY.name},
-
-I would like to enquire about industrial spare parts.
-
-Name: ${formData.name}
-Company Name: ${formData.company}
-Email: ${formData.email}
-Phone: ${formData.phone}
-Product Category: ${categoryTitle}
-Product Name: ${formData.productName}
-Part Number: ${formData.partNumber}
-Manufacturer: ${formData.manufacturer}
-Machine Model: ${formData.machineModel}
-Quantity: ${formData.quantity}
-
-Details:
-${formData.partDetails}
-
-Please provide your quotation. Thank you.`;
-
   return (
     <Card className="border border-border-light shadow-sm bg-white">
       <CardHeader className="border-b border-border-light/50 pb-6 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -158,16 +181,6 @@ Please provide your quotation. Thank you.`;
           <span>Spare Parts RFQ Form</span>
         </CardTitle>
 
-        <a
-          href={getWhatsAppLink(whatsappMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Chat with ${COMPANY.name} on WhatsApp`}
-          className="inline-flex items-center gap-2 px-3.5 py-2 bg-whatsapp hover:bg-whatsapp-hover text-white font-bold rounded-sm shadow-sm transition-colors text-xs shrink-0"
-        >
-          <MessageCircle className="size-4" />
-          <span>Instant WhatsApp Quote</span>
-        </a>
       </CardHeader>
 
       <CardContent>
@@ -196,16 +209,6 @@ Please provide your quotation. Thank you.`;
               >
                 Submit Another Inquiry
               </Button>
-              <a
-                href={getWhatsAppLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Chat with ${COMPANY.name} on WhatsApp`}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-whatsapp hover:bg-whatsapp-hover text-white font-bold rounded-sm text-sm transition-colors"
-              >
-                <MessageCircle className="size-4" />
-                <span>Contact via WhatsApp</span>
-              </a>
             </div>
           </div>
         ) : (
@@ -222,17 +225,6 @@ Please provide your quotation. Thank you.`;
                 <AlertCircle className="size-5 text-red-600 shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <p id="rfq-delivery-error" className="font-bold">{errorMessage}</p>
-                  <p className="text-xs text-red-600">
-                    If email submission persists in error, please use our direct{" "}
-                    <a
-                      href={getWhatsAppLink()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline font-bold"
-                    >
-                      WhatsApp channel
-                    </a>.
-                  </p>
                 </div>
               </div>
             )}
@@ -258,7 +250,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.name}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="John Doe"
                   />
                   {fieldFeedback("name")}
@@ -276,7 +268,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.company}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="Industrial Solutions Co."
                   />
                 </div>
@@ -287,6 +279,8 @@ Please provide your quotation. Thank you.`;
                   </label>
                   <input
                     type="email"
+                    pattern={String.raw`[^\s@]+@[^\s@]+\.[^\s@]+`}
+                    title="Enter a complete email address, such as name@example.com."
                     id="email"
                     autoComplete="email"
                     {...validationAttributes("email")}
@@ -295,7 +289,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.email}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="procurement@company.com"
                   />
                   {fieldFeedback("email")}
@@ -313,7 +307,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.phone}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder={COMPANY.whatsappDisplay}
                   />
                 </div>
@@ -335,8 +329,11 @@ Please provide your quotation. Thank you.`;
                     name="productCategory"
                     disabled={isSubmitting}
                     value={category}
-                    onChange={(event) => setCategory(findProductCategory(event.target.value)?.slug ?? "")}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    onChange={(event) => {
+                      setWhatsAppHref(null);
+                      setCategory(findProductCategory(event.target.value)?.slug ?? "");
+                    }}
+                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                   >
                     <option value="">Select a Category (Optional)</option>
                     {productCategories.map((cat) => (
@@ -358,7 +355,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.productName}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="e.g. Ball Bearing, Pneumatic Cylinder"
                   />
                 </div>
@@ -374,7 +371,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.partNumber}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="e.g. 6204-2RSH, DSBC-50-100"
                   />
                 </div>
@@ -390,7 +387,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.manufacturer}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="e.g. SKF, Festo, Siemens"
                   />
                 </div>
@@ -406,8 +403,8 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.machineModel}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
-                    placeholder="e.g. Heidelberg Speedmaster XL 106"
+                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    placeholder="e.g. machine model from the nameplate"
                   />
                 </div>
 
@@ -424,7 +421,7 @@ Please provide your quotation. Thank you.`;
                     disabled={isSubmitting}
                     value={formData.quantity}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground w-full"
+                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground w-full"
                   />
                   {fieldFeedback("quantity")}
                 </div>
@@ -446,7 +443,7 @@ Please provide your quotation. Thank you.`;
                   value={formData.partDetails}
                   onChange={handleChange}
                   rows={5}
-                  className="p-3 border border-border-light rounded-sm text-sm focus:border-primary bg-white text-foreground resize-none disabled:bg-gray-100"
+                  className="p-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground resize-none disabled:bg-gray-100"
                   placeholder="Describe your required spare parts, specifications, dimensional details, or urgent delivery requirements..."
                 />
                 {fieldFeedback("partDetails")}
@@ -457,8 +454,10 @@ Please provide your quotation. Thank you.`;
             <div className="pt-2 flex flex-col sm:flex-row gap-4">
               <Button
                 type="submit"
+                name="channel"
+                value="email"
                 disabled={isSubmitting}
-                className="flex-1 flex items-center justify-center gap-2 font-bold py-3"
+                className="flex-1 min-h-11 flex items-center justify-center gap-2 font-bold py-3"
               >
                 {isSubmitting ? (
                   <>
@@ -468,11 +467,41 @@ Please provide your quotation. Thank you.`;
                 ) : (
                   <>
                     <Send className="size-4" />
-                    <span>Submit Request for Quote</span>
+                    <span>Send by email</span>
                   </>
                 )}
               </Button>
+              <Button
+                type="submit"
+                name="channel"
+                value="whatsapp"
+                disabled={isSubmitting}
+                variant="outline"
+                className="flex-1 min-h-11 flex items-center justify-center gap-2 font-bold py-3"
+              >
+                <MessageCircle className="size-4" aria-hidden="true" />
+                Continue in WhatsApp
+              </Button>
             </div>
+            <p className="text-sm leading-relaxed text-gray-700">
+              WhatsApp receives the details to prepare a draft you can review and send.
+              See our <Link href="/privacy-policy" className="font-medium underline">Privacy Policy</Link>.
+            </p>
+            {whatsappHref && (
+              <div className="rounded-sm border border-border-light bg-secondary-bg p-4 text-sm leading-relaxed text-foreground">
+                <p id="whatsapp-draft-status">Review the draft in WhatsApp and send it when you’re ready.</p>
+                <a
+                  ref={whatsappFallback}
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby="whatsapp-draft-status"
+                  className="mt-2 inline-flex min-h-11 items-center font-semibold text-primary underline"
+                >
+                  Open WhatsApp draft in a new tab
+                </a>
+              </div>
+            )}
           </form>
         )}
       </CardContent>
@@ -485,7 +514,7 @@ export function RequestQuoteContent() {
     <div className="flex flex-col min-h-screen">
       <PageHeader
         title="Request a B2B Quote"
-        description="Submit your spare part numbers, manufacturer brands, and quantities. Our technical sales team will reply with a formal quotation."
+        description="Tell us what parts you need and choose how to send your enquiry. Include part numbers, machine models and quantities if available."
         breadcrumbs={[
           { label: "Products", href: "/products" },
           { label: "Request Quote", href: "/request-quote" },

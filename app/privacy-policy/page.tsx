@@ -26,15 +26,19 @@ export default function PrivacyPolicyPage() {
             <p>
               At KITEX TRADING, we respect your privacy and are committed to protecting the information you share with us during your corporate inquiries, purchase orders, or technical requests.
             </p>
-            <h3 className="font-bold text-lg text-foreground mt-6">1. Information Collection</h3>
+            <h2 className="font-bold text-lg text-foreground mt-6">1. Information Collection</h2>
             <p>
-              We collect corporate details (such as names, business email addresses, company names, and phone numbers) provided by you in the Request Quote or Contact forms. This information is solely used to verify specifications, construct formal quotations, and fulfill orders.
+              We collect corporate details (such as names, business email addresses, company names, and phone numbers) that you provide through the quotation form or when contacting us directly. We use those details to respond to enquiries, check specifications, prepare quotations and fulfil orders.
             </p>
-            <h3 className="font-bold text-lg text-foreground mt-6">2. Information Sharing</h3>
+            <h2 className="font-bold text-lg text-foreground mt-6">2. Quotation Channels</h2>
+            <p>
+              Email enquiries are delivered to KITEX TRADING through Zoho Mail. If you choose WhatsApp, the details you entered are passed to WhatsApp to prepare a draft. Review the draft in WhatsApp and choose whether to send it.
+            </p>
+            <h2 className="font-bold text-lg text-foreground mt-6">3. Information Sharing</h2>
             <p>
               We do not sell or rent your corporate data to third parties. We may share specifications with manufacturer support engineers and logistics partners solely for verifying component compatibility and delivery options.
             </p>
-            <h3 className="font-bold text-lg text-foreground mt-6">3. Security</h3>
+            <h2 className="font-bold text-lg text-foreground mt-6">4. Security</h2>
             <p>
               We utilize standard administrative and technical protocols to protect your business information from unauthorized access, loss, or alteration.
             </p>

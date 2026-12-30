@@ -1,6 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
-import { Mail, Phone, MapPin, ShieldCheck, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { Container } from "../ui/container";
 import { productCategories } from "@/data/products";
 import { COMPANY, getWhatsAppLink } from "@/constants/company";
@@ -16,23 +16,17 @@ export function Footer() {
           {/* Column 1: Company Profile */}
           <div className="lg:col-span-2 flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-1 text-white" aria-label={`${COMPANY.name} Home`}>
-              <span className="text-xl font-black tracking-tight text-primary">KITEX</span>
+              <span className="text-xl font-black tracking-tight text-blue-300">KITEX</span>{" "}
               <span className="text-xl font-semibold tracking-tight text-white ml-0.5">TRADING</span>
             </Link>
             <p className="text-sm text-gray-400 leading-relaxed max-w-sm">
-              Established in Doha, Qatar, {COMPANY.name} is a premium supplier of industrial spare parts. With over 25 years of technical expertise, we supply genuine products to support industrial infrastructure.
+              {COMPANY.name} supplies industrial spare parts in Qatar, with specialist sourcing for printing and packaging machinery.
             </p>
-            <div className="text-xs text-gray-400 flex flex-col gap-1.5 pt-2">
-              <div className="flex items-center gap-1.5">
-                <ShieldCheck className="size-4 text-primary shrink-0" />
-                <span>Over 25 Years of Engineering & Sourcing Expertise</span>
-              </div>
-            </div>
           </div>
 
           {/* Column 2: Quick Links */}
           <div className="flex flex-col gap-4">
-            <h4 className="text-white text-sm font-bold tracking-wider uppercase">Company</h4>
+            <h2 className="text-white text-sm font-bold tracking-wider uppercase">Company</h2>
             <ul className="flex flex-col gap-2.5 text-sm">
               <li>
                 <Link href="/" className="hover:text-white transition-colors">Home</Link>
@@ -51,7 +45,7 @@ export function Footer() {
 
           {/* Column 3: Products & Categories */}
           <div className="flex flex-col gap-4">
-            <h4 className="text-white text-sm font-bold tracking-wider uppercase">Products</h4>
+            <h2 className="text-white text-sm font-bold tracking-wider uppercase">Products</h2>
             <ul className="flex flex-col gap-2.5 text-sm">
               {productCategories.map((cat) => (
                 <li key={cat.id}>
@@ -65,7 +59,7 @@ export function Footer() {
 
           {/* Column 4: Contact & Hours */}
           <div className="flex flex-col gap-4">
-            <h4 className="text-white text-sm font-bold tracking-wider uppercase">Contact & Hours</h4>
+            <h2 className="text-white text-sm font-bold tracking-wider uppercase">Contact & Hours</h2>
             <ul className="flex flex-col gap-3 text-sm">
               <li className="flex items-start gap-2.5">
                 <MapPin className="size-4 text-primary shrink-0 mt-0.5" />
@@ -89,7 +83,6 @@ export function Footer() {
                   href={getWhatsAppLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Chat with ${COMPANY.name} on WhatsApp`}
                   className="text-gray-400 hover:text-[#25D366] transition-colors"
                 >
                   WhatsApp: {COMPANY.whatsappDisplay}

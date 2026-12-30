@@ -45,7 +45,6 @@ export default function ProductsPage() {
         "@id": "https://www.kitextrading.com/#organization",
         "name": "KITEX TRADING",
         "url": "https://www.kitextrading.com",
-        "logo": "https://www.kitextrading.com/images/industrial_hero.png",
         "description": "Premium B2B industrial spare parts supplier in Doha, Qatar.",
         "address": {
           "@type": "PostalAddress",

@@ -206,7 +206,7 @@ export function AboutContent() {
                   KITEX TRADING is a Doha-based industrial spare parts supplier serving customers across Qatar with reliable sourcing solutions for a wide range of industrial applications.
                 </p>
                  <p>
-                  With more than 25 years of engineering experience and sourcing expertise, KITEX TRADING supplies genuine and high-quality compatible spare parts for manufacturing, printing, packaging, food processing, oil & gas, HVAC, water treatment, and many other industrial sectors.
+                  Our engineering and sourcing experience in the UAE informs our work in Qatar. We specialise in printing and packaging machinery spares and also source components for manufacturing, food processing, oil and gas, HVAC and water treatment.
                 </p>
                 <p>
                   Our focus is on helping customers reduce downtime through dependable sourcing, responsive service, and technical assistance in identifying the right replacement components.

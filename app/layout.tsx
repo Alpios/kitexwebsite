@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { FloatingUtilities } from "@/components/layout/floating-utilities";
 import { MotionPreference } from "@/components/layout/motion-preference";
+import { SITE_URL } from "@/constants/company";
 import "./globals.css";
 
 const inter = localFont({
@@ -15,11 +16,9 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "KITEX TRADING | Industrial Spare Parts Supplier | Doha, Qatar",
-    template: "%s | KITEX TRADING",
-  },
-  description: "KITEX TRADING is a premium supplier of B2B industrial spare parts in Doha, Qatar, offering over 25 years of engineering expertise and technical sourcing solutions.",
+  metadataBase: new URL(SITE_URL),
+  title: "KITEX TRADING | Industrial Spare Parts Supplier | Doha, Qatar",
+  description: "KITEX Trading supplies printing and packaging machinery spare parts and industrial components in Qatar. Browse categories, explore manufacturers and request a quotation.",
   keywords: [
     "industrial spare parts",
     "automation components",
@@ -39,8 +38,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "KITEX TRADING | Industrial Spare Parts Supplier | Doha, Qatar",
-    description: "Premium B2B supplier of industrial automation, mechanical, and electrical components. Backed by over 25 years of engineering expertise.",
-    url: "https://www.kitextrading.com",
+    description: "Industrial spare parts supplier in Doha, Qatar, with specialist experience in printing and packaging machinery.",
+    url: SITE_URL,
+    images: [{ url: "/images/industrial-pro/industrial-pro.webp", alt: "Industrial printing machinery" }],
     siteName: "KITEX TRADING",
     locale: "en_QA",
     type: "website",

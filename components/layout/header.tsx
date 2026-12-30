@@ -9,16 +9,15 @@ import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
 
 const navigationLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Products", href: "/products" },
+  { label: "About", href: "/about" },
+  { label: "Brands", href: "/brands" },
   { label: "Contact", href: "/contact" },
-  { label: "Request Quote", href: "/request-quote" },
 ];
 
 const wordmark = (
   <span className="flex items-center font-sans tracking-tight">
-    <span className="text-2xl font-black text-primary tracking-tight">KITEX</span>
+    <span className="text-2xl font-black text-primary tracking-tight">KITEX</span>{" "}
     <span className="text-2xl font-semibold text-foreground ml-1">TRADING</span>
   </span>
 );
@@ -128,7 +127,7 @@ export function Header() {
 
         {/* CTA Button */}
         <div className="hidden lg:flex items-center gap-4">
-          <Button href="/request-quote" size="sm" variant="primary">
+          <Button href="/request-quote" size="md" variant="primary" className="bg-foreground hover:bg-primary-hover">
             Request Quote
             <ArrowRight className="size-4 ml-1" />
           </Button>

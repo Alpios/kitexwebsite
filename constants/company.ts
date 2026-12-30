@@ -1,3 +1,5 @@
+export const SITE_URL = "https://www.kitextrading.com";
+
 export const COMPANY = {
   name: "KITEX TRADING",
   email: "info@kitextrading.com",

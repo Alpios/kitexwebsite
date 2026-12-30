@@ -5,11 +5,12 @@ import { Section } from "@/components/ui/section";
 import { PageHeader } from "@/components/ui/page-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
-import { COMPANY, getWhatsAppLink } from "@/constants/company";
+import { COMPANY, getWhatsAppLink, SITE_URL } from "@/constants/company";
 
 export const metadata: Metadata = {
   title: "Contact Us | KITEX TRADING - Doha, Qatar",
   description: "Get in touch with KITEX TRADING in Doha, Qatar. Reach out for spare parts inquiries, technical cross-referencing, or quotation assistance.",
+  alternates: { canonical: new URL("/contact", SITE_URL).href },
 };
 
 export default function ContactPage() {
@@ -75,7 +76,7 @@ export default function ContactPage() {
                       href={getWhatsAppLink()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Chat with ${COMPANY.name} on WhatsApp`}
+                      aria-label={`WhatsApp ${COMPANY.whatsappDisplay}`}
                       className="text-xs font-bold text-whatsapp hover:underline"
                     >
                       {COMPANY.whatsappDisplay}
@@ -144,7 +145,7 @@ export default function ContactPage() {
                           href={getWhatsAppLink()}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`Chat with ${COMPANY.name} on WhatsApp`}
+                          aria-label={`WhatsApp ${COMPANY.whatsappDisplay}`}
                           className="text-gray-600 hover:text-whatsapp transition-colors"
                         >
                           {COMPANY.whatsappDisplay}

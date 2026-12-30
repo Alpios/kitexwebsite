@@ -49,7 +49,7 @@ export function WhatsAppButton({
       </svg>
       {/* Tooltip display on hover */}
       <span className="absolute right-16 bg-gray-900 text-white text-xs font-semibold px-3 py-1.5 rounded-sm shadow-md whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-200">
-        Chat with us
+        WhatsApp
       </span>
     </a>
   );

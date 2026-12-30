@@ -18,7 +18,7 @@ export const servicesData: Service[] = [
     title: "International Product Sourcing",
     slug: "global-sourcing",
     shortDescription: "Helping customers source difficult-to-find spare parts from trusted international suppliers.",
-    fullDescription: "Leveraging our 25+ years of experience in the region, we operate a global manufacturer and distributor network to procure hard-to-find, obscure, or discontinued code parts from Europe, the Americas, and Asia.",
+    fullDescription: "We draw on our sourcing experience in the region and work with international suppliers to locate hard-to-find or discontinued spare parts.",
     features: [
       "Access to global manufacturer warehouses",
       "Verification of equivalent drop-in replacements",
@@ -46,7 +46,7 @@ export const servicesData: Service[] = [
     features: [
       "Priority RFQ response timelines",
       "Fast-track courier logistics coordination",
-      "24/7 communications for critical breakdown inquiries"
+      "Help identifying parts for urgent breakdown enquiries"
     ]
   },
   {

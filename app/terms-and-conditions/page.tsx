@@ -26,15 +26,15 @@ export default function TermsAndConditionsPage() {
             <p>
               Please read these terms and conditions carefully before using our website or submitting Requests for Quotations (RFQs).
             </p>
-            <h3 className="font-bold text-lg text-foreground mt-6">1. Quote Validity</h3>
+            <h2 className="font-bold text-lg text-foreground mt-6">1. Quote Validity</h2>
             <p>
               Any formal quotation issued by KITEX TRADING is valid for the duration specified on the official PDF document (typically 30 days), subject to manufacturer pricing adjustments and transport/logistics cost fluctuations.
             </p>
-            <h3 className="font-bold text-lg text-foreground mt-6">2. Spare Parts Conformity</h3>
+            <h2 className="font-bold text-lg text-foreground mt-6">2. Spare Parts Conformity</h2>
             <p>
               Our technical team makes every effort to verify cross-reference codes based on specifications provided. However, the final responsibility to ensure compatibility with client machinery lies with the client&apos;s engineering department prior to order confirmation.
             </p>
-            <h3 className="font-bold text-lg text-foreground mt-6">3. Governing Law</h3>
+            <h2 className="font-bold text-lg text-foreground mt-6">3. Governing Law</h2>
             <p>
               These terms are governed by the applicable laws of the State of Qatar. Disputes arising under these terms shall be subject to the exclusive jurisdiction of the competent courts of Qatar.
             </p>

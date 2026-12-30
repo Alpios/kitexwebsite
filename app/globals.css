@@ -2,12 +2,12 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #212529;
-  --primary: #0B5ED7;
-  --primary-hover: #0a53be;
+  --foreground: #10213a;
+  --primary: #2354d7;
+  --primary-hover: #1943ba;
   --whatsapp: #08743e;
   --whatsapp-hover: #065c33;
-  --secondary-bg: #f8f9fa;
+  --secondary-bg: #f2f5fa;
   --border-light: #e5e7eb;
   
   --radius-sm: 0.125rem;
@@ -24,6 +24,7 @@
   --color-whatsapp-hover: var(--whatsapp-hover);
   --color-secondary-bg: var(--secondary-bg);
   --color-border-light: var(--border-light);
+  --color-gray-500: #5a6576;
   
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   

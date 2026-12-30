@@ -92,8 +92,13 @@ test("all footer anchors and catalog quote links share category identifiers", te
     await waitForValue(page, "#productCategory", "");
 
     await go(page, "/");
-    await page.locator('#product-categories a[href*="category="]').first().click();
-    await waitForValue(page, "#productCategory", first.category);
+    const categoryLinks = page.locator('#parts a[href^="/request-quote?category="]');
+    const homepageCategories = await categoryLinks.evaluateAll((links) => links.map(
+      (link) => new URL(link.href).searchParams.get("category"),
+    ));
+    assert.deepEqual(homepageCategories.sort(), anchors.map(({ category }) => category).sort());
+    await categoryLinks.filter({ hasText: /printing & packaging spares/i }).click();
+    await waitForValue(page, "#productCategory", "printing-packaging-spares");
   });
 });
 
@@ -180,7 +185,7 @@ test("RFQ labels, validation, and focus work for failed and successful submissio
     const name = page.getByLabel("Full Name");
     const email = page.getByLabel("Work Email");
     const details = page.getByLabel("Additional Requirements & Part Details");
-    const submit = page.getByRole("button", { name: "Submit Request for Quote" });
+    const submit = page.getByRole("button", { name: "Send by email" });
 
     await submit.click();
     await assertFocused(name);
@@ -216,6 +221,105 @@ test("RFQ labels, validation, and focus work for failed and successful submissio
     await assertFocused(name);
     assert.equal(await name.inputValue(), "");
     assert.equal(await page.getByLabel("Product Category").inputValue(), "");
+  });
+});
+
+test("the shared RFQ validates and opens a prefilled WhatsApp draft without sending email", testOptions, async () => {
+  await withPage(mobile, async (page) => {
+    let emailRequests = 0;
+    await page.route("**/api/rfq", async (route) => {
+      emailRequests += 1;
+      await route.abort();
+    });
+    const drafts = [];
+    await page.context().route("https://wa.me/**", async (route) => {
+      drafts.push(new URL(route.request().url()));
+      await route.fulfill({ body: "Local WhatsApp draft check" });
+    });
+
+    await go(page, "/");
+    await page.getByRole("link", { name: "Browse products" }).tap();
+    await page.waitForURL((url) => url.hash === "#parts");
+    await page.getByRole("link", { name: "Enquire about printing & packaging spares" }).tap();
+    await waitForValue(page, "#productCategory", "printing-packaging-spares");
+
+    const submit = page.getByRole("button", { name: "Continue in WhatsApp" });
+    const name = page.getByLabel("Full Name");
+    const details = page.getByLabel("Additional Requirements & Part Details");
+    const email = page.getByLabel("Work Email");
+    await submit.tap();
+    await assertFocused(name);
+    assert.equal(drafts.length, 0);
+    await name.fill("Test Buyer");
+    await email.fill("buyer@company");
+    await details.fill("Roller needed.");
+    await submit.tap();
+    await assertFocused(email);
+    assert.equal(drafts.length, 0);
+
+    const requirements = "Roller Ø 80 mm & seals\nItem #2 for line A";
+    await email.fill("buyer@example.test");
+    await page.getByLabel("Part Number").fill("A&B-12");
+    await page.getByLabel("Quantity Needed").fill("4");
+    await details.fill("Long requirements. ".repeat(300));
+    await submit.tap();
+    await assertFocused(page.getByRole("group", { name: /too long for a WhatsApp draft/ }));
+    assert.equal(drafts.length, 0);
+
+    await details.fill(requirements);
+    const popup = page.waitForEvent("popup");
+    await submit.tap();
+    await (await popup).waitForLoadState("domcontentloaded");
+    const fallback = page.getByRole("link", { name: "Open WhatsApp draft in a new tab" });
+    await assertFocused(fallback);
+    assert.equal(drafts.length, 1);
+    assert.equal(drafts[0].pathname, "/97459973623");
+    assert.equal(await fallback.getAttribute("href"), drafts[0].href);
+    const message = drafts[0].searchParams.get("text");
+    assert.ok(message.includes("Name: Test Buyer"));
+    assert.ok(message.includes("Email: buyer@example.test"));
+    assert.ok(message.includes("Product category: Printing & Packaging Machine Spare Parts"));
+    assert.ok(message.includes("Part number: A&B-12"));
+    assert.ok(message.includes("Quantity: 4"));
+    assert.ok(message.includes(requirements));
+    assert.equal(await details.inputValue(), requirements);
+    assert.equal(emailRequests, 0);
+  });
+});
+
+test("Industrial Pro fits six viewport widths and loads the correct hero asset", testOptions, async () => {
+  for (const width of [1920, 1440, 1024, 768, 390, 320]) {
+    await withPage({ width, height: 900 }, async (page) => {
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await go(page, "/");
+      const hero = page.locator(".pro-hero picture img");
+      await hero.evaluate((img) => img.decode());
+      assert.match(await hero.evaluate((img) => img.currentSrc), width <= 680
+        ? /industrial-pro-mobile\.webp$/
+        : /industrial-pro\.webp$/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, width + " px");
+      assert.ok(await page.getByRole("link", { name: "Browse products" }).isVisible());
+      assert.deepEqual(errors, []);
+    });
+  }
+});
+
+test("SEO endpoints list every public page and exclude the RFQ API", testOptions, async () => {
+  await withPage(desktop, async (page) => {
+    const robots = await page.request.get("/robots.txt");
+    assert.equal(robots.status(), 200);
+    assert.match(await robots.text(), /Disallow: \/api\//);
+    const sitemap = await page.request.get("/sitemap.xml");
+    assert.equal(sitemap.status(), 200);
+    const listed = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc);
+    assert.deepEqual(listed.sort(), routes.map((route) => "https://www.kitextrading.com" + route).sort());
+    for (const route of routes) {
+      await go(page, route);
+      assert.equal((await page.title()).match(/KITEX TRADING/gi)?.length, 1, route + " title");
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+      assert.equal(new URL(canonical).href, "https://www.kitextrading.com" + route, route + " canonical");
+    }
   });
 });
 
@@ -257,7 +361,7 @@ async function assertAxe(page, rules, description) {
   assert.deepEqual(failures, [], description + ": " + JSON.stringify(failures));
 }
 
-test("axe passes the affected contrast, dialog name and form label rules", { timeout: 240_000 }, async () => {
+test("axe passes contrast, accessible name, dialog and form label rules", { timeout: 240_000 }, async () => {
   await Promise.all([desktop, mobile].map((viewport) =>
     withPage(viewport, async (page) => {
       for (const route of routes) {
@@ -272,14 +376,14 @@ test("axe passes the affected contrast, dialog name and form label rules", { tim
           await delay(800);
           window.scrollTo({ top: 0, behavior: "instant" });
         });
-        await assertAxe(page, ["color-contrast", "label"], viewport.width + " " + route);
+        await assertAxe(page, ["color-contrast", "label", "label-content-name-mismatch"], viewport.width + " " + route);
       }
 
       if (viewport === mobile) {
         await go(page, "/");
         await page.getByRole("button", { name: "Open menu" }).tap();
         await page.getByRole("dialog", { name: "Site navigation" }).waitFor();
-        await assertAxe(page, ["aria-dialog-name", "color-contrast"], "open mobile navigation");
+        await assertAxe(page, ["aria-dialog-name", "color-contrast", "label-content-name-mismatch"], "open mobile navigation");
       }
     }, { reducedMotion: "reduce" })
   ));
@@ -302,7 +406,7 @@ test("the real RFQ route sends the category label to the local SMTP sink", {
     await page.getByLabel("Work Email").fill(email);
     await page.getByLabel("Additional Requirements & Part Details").fill("Test of safe <email> rendering");
 
-    const submit = page.getByRole("button", { name: "Submit Request for Quote" });
+    const submit = page.getByRole("button", { name: "Send by email" });
     const send = async () => {
       const request = page.waitForResponse((response) => new URL(response.url()).pathname === "/api/rfq" && response.request().method() === "POST");
       await submit.click();
