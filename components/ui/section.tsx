@@ -24,8 +24,8 @@ export function Section({
         {
           "py-0": padding === "none",
           "py-8 md:py-12": padding === "sm",
-          "py-12 md:py-20": padding === "md",
-          "py-16 md:py-24": padding === "lg",
+          "py-9 sm:py-12 md:py-20": padding === "md",
+          "py-11 sm:py-16 md:py-24": padding === "lg",
           "py-24 md:py-32": padding === "xl",
         },
         className

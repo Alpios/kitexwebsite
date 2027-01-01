@@ -1,8 +1,5 @@
-"use client";
-
 import * as React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   Award,
   ShieldCheck,
@@ -137,43 +134,31 @@ export function AboutContent() {
     <div className="font-sans">
       
       {/* 1. Hero Banner */}
-      <Section variant="secondary" padding="lg" className="relative overflow-hidden border-b border-border-light bg-secondary-bg">
+      <Section variant="secondary" padding="lg" className="relative max-sm:py-9 overflow-hidden border-b border-border-light bg-secondary-bg">
         <div className="absolute inset-0 pointer-events-none opacity-20" aria-hidden="true">
           <div className="absolute top-0 right-1/4 w-[1px] h-full bg-gray-200" />
           <div className="absolute top-0 left-2/4 w-[1px] h-full bg-gray-200" />
           <div className="absolute top-1/3 left-0 w-full h-[1px] bg-gray-200" />
         </div>
-        <Container className="relative z-10 text-center max-w-4xl mx-auto space-y-6">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
+        <Container className="relative z-10 text-center max-w-4xl mx-auto space-y-4 sm:space-y-6">
+          <div
             className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 border border-blue-100 text-primary text-xs font-bold uppercase tracking-wider rounded-sm"
           >
             <BookOpen className="size-3.5" />
             <span>Corporate Identity</span>
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-foreground"
+          </div>
+          <h1
+            className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-foreground"
           >
             About KITEX TRADING
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+          </h1>
+          <p
             className="text-base sm:text-lg text-gray-500 leading-relaxed max-w-2xl mx-auto"
           >
             Your trusted industrial spare parts supplier serving businesses across Qatar with reliable sourcing, technical expertise, and responsive customer support.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center pt-2"
+          </p>
+          <div
+            className="flex flex-col sm:flex-row gap-2.5 sm:gap-4 justify-center pt-2"
           >
             <Button href="/request-quote" size="lg" variant="primary">
               Request a Quote
@@ -182,7 +167,7 @@ export function AboutContent() {
             <Button href="/contact" size="lg" variant="outline" className="bg-white">
               Contact Us
             </Button>
-          </motion.div>
+          </div>
         </Container>
       </Section>
 
@@ -240,7 +225,7 @@ export function AboutContent() {
                     alt="KITEX TRADING industrial components schematics"
                     fill
                     className="object-cover object-center"
-                    sizes="(max-w-768px) 100vw, 420px"
+                    sizes="(max-width: 452px) calc(100vw - 60px), 392px"
                   />
                 </div>
               </div>
@@ -256,11 +241,7 @@ export function AboutContent() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             
             {/* Mission Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
+            <div
               className="flex"
             >
               <Card className="flex flex-col flex-1 border border-border-light shadow-sm bg-white p-6 justify-between">
@@ -274,14 +255,10 @@ export function AboutContent() {
                   </p>
                 </div>
               </Card>
-            </motion.div>
+            </div>
 
             {/* Vision Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.1 }}
+            <div
               className="flex"
             >
               <Card className="flex flex-col flex-1 border border-border-light shadow-sm bg-white p-6 justify-between">
@@ -295,7 +272,7 @@ export function AboutContent() {
                   </p>
                 </div>
               </Card>
-            </motion.div>
+            </div>
 
           </div>
         </Container>
@@ -348,10 +325,9 @@ export function AboutContent() {
             {chooseReasons.map((reason, idx) => {
               const IconComponent = reason.icon;
               return (
-                <motion.div
+                <div
                   key={idx}
-                  whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                  className="flex"
+                  className="flex motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
                 >
                   <Card className="flex flex-col flex-1 border border-border-light bg-white shadow-sm hover:shadow-md transition-shadow duration-200">
                     <CardHeader className="flex flex-row items-center gap-4 pb-3">
@@ -366,7 +342,7 @@ export function AboutContent() {
                       </p>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </div>
               );
             })}
           </div>

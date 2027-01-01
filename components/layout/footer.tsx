@@ -11,8 +11,8 @@ export function Footer() {
   return (
     <footer data-clear-floating-controls className="bg-gray-900 text-gray-400 border-t border-gray-800 font-sans mt-auto">
       {/* Main Footer Links */}
-      <div className="py-16 border-b border-gray-800">
-        <Container className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+      <div className="py-9 sm:py-16 border-b border-gray-800">
+        <Container className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-10">
           {/* Column 1: Company Profile */}
           <div className="lg:col-span-2 flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-1 text-white" aria-label={`${COMPANY.name} Home`}>
@@ -25,31 +25,31 @@ export function Footer() {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 sm:gap-4">
             <h2 className="text-white text-sm font-bold tracking-wider uppercase">Company</h2>
-            <ul className="flex flex-col gap-2.5 text-sm">
+            <ul className="flex flex-col gap-0 sm:gap-2.5 text-sm">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">Home</Link>
+                <Link href="/" className="max-sm:flex max-sm:min-h-11 max-sm:items-center hover:text-white transition-colors">Home</Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">About Us</Link>
+                <Link href="/about" className="max-sm:flex max-sm:min-h-11 max-sm:items-center hover:text-white transition-colors">About Us</Link>
               </li>
               <li>
-                <Link href="/brands" className="hover:text-white transition-colors">Supported Brands</Link>
+                <Link href="/brands" className="max-sm:flex max-sm:min-h-11 max-sm:items-center hover:text-white transition-colors">Supported Brands</Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link>
+                <Link href="/contact" className="max-sm:flex max-sm:min-h-11 max-sm:items-center hover:text-white transition-colors">Contact Us</Link>
               </li>
             </ul>
           </div>
 
           {/* Column 3: Products & Categories */}
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 sm:gap-4">
             <h2 className="text-white text-sm font-bold tracking-wider uppercase">Products</h2>
-            <ul className="flex flex-col gap-2.5 text-sm">
+            <ul className="flex flex-col gap-0 sm:gap-2.5 text-sm">
               {productCategories.map((cat) => (
                 <li key={cat.id}>
-                  <Link href={`/products#${cat.slug}`} className="hover:text-white transition-colors">
+                  <Link href={`/products#${cat.slug}`} className="max-sm:flex max-sm:min-h-11 max-sm:items-center hover:text-white transition-colors">
                     {cat.title}
                   </Link>
                 </li>
@@ -58,7 +58,7 @@ export function Footer() {
           </div>
 
           {/* Column 4: Contact & Hours */}
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 sm:gap-4">
             <h2 className="text-white text-sm font-bold tracking-wider uppercase">Contact & Hours</h2>
             <ul className="flex flex-col gap-3 text-sm">
               <li className="flex items-start gap-2.5">
@@ -67,13 +67,13 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="size-4 text-primary shrink-0" />
-                <a href={`tel:${COMPANY.phoneRaw}`} className="text-gray-400 hover:text-white transition-colors">
+                <a href={`tel:${COMPANY.phoneRaw}`} className="max-sm:flex max-sm:min-h-11 max-sm:items-center text-gray-400 hover:text-white transition-colors">
                   {COMPANY.phone}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="size-4 text-primary shrink-0" />
-                <a href={`mailto:${COMPANY.email}`} className="text-gray-400 hover:text-white transition-colors">
+                <a href={`mailto:${COMPANY.email}`} className="max-sm:flex max-sm:min-h-11 max-sm:items-center text-gray-400 hover:text-white transition-colors">
                   {COMPANY.email}
                 </a>
               </li>
@@ -83,7 +83,7 @@ export function Footer() {
                   href={getWhatsAppLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-[#25D366] transition-colors"
+                  className="max-sm:flex max-sm:min-h-11 max-sm:items-center text-gray-400 hover:text-[#25D366] transition-colors"
                 >
                   WhatsApp: {COMPANY.whatsappDisplay}
                 </a>
@@ -105,8 +105,8 @@ export function Footer() {
             &copy; {currentYear} {COMPANY.name}. All rights reserved.
           </div>
           <div className="flex items-center gap-6">
-            <Link href="/privacy-policy" className="hover:text-gray-300 transition-colors">Privacy Policy</Link>
-            <Link href="/terms-and-conditions" className="hover:text-gray-300 transition-colors">Terms & Conditions</Link>
+            <Link href="/privacy-policy" className="max-sm:flex max-sm:min-h-11 max-sm:items-center hover:text-gray-300 transition-colors">Privacy Policy</Link>
+            <Link href="/terms-and-conditions" className="max-sm:flex max-sm:min-h-11 max-sm:items-center hover:text-gray-300 transition-colors">Terms & Conditions</Link>
           </div>
         </Container>
       </div>

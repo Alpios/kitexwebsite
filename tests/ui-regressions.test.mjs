@@ -305,6 +305,40 @@ test("Industrial Pro fits six viewport widths and loads the correct hero asset",
   }
 });
 
+test("mobile purchase actions fit short screens and preserve the category handoff", testOptions, async () => {
+  for (const [width, height] of [[320, 568], [360, 640], [375, 667], [390, 844], [414, 896], [430, 932]]) {
+    await withPage({ width, height }, async (page) => {
+      await go(page, "/");
+      for (const action of await page.locator(".pro-hero .pro-actions a").all()) {
+        const bounds = await action.boundingBox();
+        assert.ok(bounds && bounds.height >= 44 && bounds.y + bounds.height <= height, width + " px hero action");
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+
+      await page.getByRole("button", { name: "Open menu" }).click();
+      const menu = page.getByRole("dialog", { name: "Site navigation" });
+      assert.equal(await menu.getByRole("link", { name: "Services" }).getAttribute("href"), "/services");
+      assert.match(await menu.getByRole("link", { name: "WhatsApp" }).getAttribute("href"), /^https:\/\/wa\.me\//);
+
+      await menu.getByRole("link", { name: "Products" }).click();
+      const catalog = page.locator("#catalog");
+      await catalog.getByText("Jump to a product category").click();
+      const jump = catalog.locator('details a[href="#printing-packaging-spares"]');
+      assert.ok((await jump.boundingBox()).height >= 44);
+      await jump.click();
+      await page.waitForURL((url) => url.hash === "#printing-packaging-spares");
+      const quote = catalog.locator("#printing-packaging-spares").getByRole("link", { name: "Request Quote" });
+      assert.ok((await quote.boundingBox()).height >= 44);
+      await quote.click();
+      await waitForValue(page, "#productCategory", "printing-packaging-spares");
+      const field = page.getByLabel("Full Name");
+      assert.ok((await field.boundingBox()).height >= 44);
+      assert.equal(await field.evaluate((element) => getComputedStyle(element).fontSize), "16px");
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    }, { isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+  }
+});
+
 test("SEO endpoints list every public page and exclude the RFQ API", testOptions, async () => {
   await withPage(desktop, async (page) => {
     const robots = await page.request.get("/robots.txt");

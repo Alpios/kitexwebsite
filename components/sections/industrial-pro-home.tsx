@@ -52,7 +52,7 @@ export function IndustrialProHome() {
         <p>Browse the parts we can help source. We confirm fit and availability when we quote.</p>
       </div>
       <article className="pro-print-feature">
-        <Image src="/images/industrial-pro/industrial-pro-print-parts.webp" alt="Printing and packaging rollers and machined spare parts" width={940} height={626} sizes="(max-width: 680px) 100vw, 45vw" />
+        <Image src="/images/industrial-pro/industrial-pro-print-parts.webp" alt="Printing and packaging rollers and machined spare parts" width={940} height={626} sizes="(max-width: 327px) calc(100vw - 36px), (max-width: 680px) 89vw, 45vw" />
         <div className="pro-print-content">
           <h3>Printing &amp; packaging spares</h3>
           <p>{descriptions["printing-packaging-spares"]} We also source slitting blades, doctor blades and cut-off knives.</p>
@@ -82,7 +82,7 @@ export function IndustrialProHome() {
           <p>KITEX Trading brings engineering and sourcing experience from the UAE to its operations in Doha. We help buyers identify replacement components using a machine model, part reference or specification.</p>
           <Link className="text-link mt-4 text-primary hover:underline" href="/about">About KITEX <span aria-hidden="true">↗</span></Link>
         </div>
-        <Image src="/images/industrial-pro/industrial-pro-operations.webp" alt="Illustrative detail of precision rollers on printing equipment" width={960} height={640} sizes="(max-width: 680px) 100vw, 45vw" />
+        <Image src="/images/industrial-pro/industrial-pro-operations.webp" alt="Illustrative detail of precision rollers on printing equipment" width={960} height={640} sizes="(max-width: 327px) calc(100vw - 36px), (max-width: 680px) 89vw, 45vw" />
       </div>
     </section>
     <section className="shell pro-brands" aria-labelledby="home-brands">

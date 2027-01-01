@@ -25,17 +25,17 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "bg-secondary-bg border-b border-border-light py-12 md:py-16 text-foreground font-sans",
+        "bg-secondary-bg border-b border-border-light py-7 sm:py-12 md:py-16 text-foreground font-sans",
         className
       )}
       {...props}
     >
-      <Container className="flex flex-col gap-4">
+      <Container className="flex flex-col gap-2 sm:gap-4">
         {/* Breadcrumbs */}
-        <nav className="flex items-center gap-1.5 text-xs text-gray-500" aria-label="Breadcrumb">
+        <nav className="flex flex-wrap items-center gap-1.5 text-xs text-gray-500" aria-label="Breadcrumb">
           <Link
             href="/"
-            className="flex items-center gap-1 hover:text-primary transition-colors focus-visible:outline-2"
+            className="flex items-center gap-1 max-sm:min-h-11 max-sm:min-w-11 max-sm:justify-center hover:text-primary transition-colors focus-visible:outline-2"
           >
             <Home className="size-3.5" />
             <span className="sr-only">Home</span>
@@ -52,7 +52,7 @@ export function PageHeader({
                 ) : (
                   <Link
                     href={item.href}
-                    className="hover:text-primary transition-colors focus-visible:outline-2"
+                    className="max-sm:inline-flex max-sm:min-h-11 max-sm:items-center hover:text-primary transition-colors focus-visible:outline-2"
                   >
                     {item.label}
                   </Link>
@@ -69,7 +69,7 @@ export function PageHeader({
             {title}
           </h1>
           {description && (
-            <p className="mt-3 text-base md:text-lg text-gray-500 leading-relaxed">
+            <p className="mt-2 sm:mt-3 text-base md:text-lg text-gray-500 leading-relaxed">
               {description}
             </p>
           )}

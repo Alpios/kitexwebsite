@@ -26,7 +26,7 @@
   --color-border-light: var(--border-light);
   --color-gray-500: #5a6576;
   
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), var(--font-inter-full), ui-sans-serif, system-ui, sans-serif;
   
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);

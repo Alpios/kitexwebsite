@@ -7,11 +7,13 @@ import { Menu, X, ArrowRight } from "lucide-react";
 import { Container } from "../ui/container";
 import { Button } from "../ui/button";
 import { cn } from "@/lib/utils";
+import { getWhatsAppLink } from "@/constants/company";
 
 const navigationLinks = [
   { label: "Products", href: "/products" },
   { label: "About", href: "/about" },
   { label: "Brands", href: "/brands" },
+  { label: "Services", href: "/services", mobileOnly: true },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -89,14 +91,14 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-200 bg-white font-sans",
-        isScrolled ? "shadow-md border-b border-border-light py-2.5" : "border-b border-border-light/50 py-4"
+        isScrolled ? "shadow-md border-b border-border-light py-2.5" : "border-b border-border-light/50 py-2.5 lg:py-4"
       )}
     >
       <Container className="flex items-center justify-between">
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2 group focus-visible:outline-2"
+          className="flex max-lg:min-h-11 items-center gap-2 group focus-visible:outline-2"
           aria-label="KITEX TRADING Home"
         >
           {wordmark}
@@ -104,7 +106,7 @@ export function Header() {
 
         {/* Desktop Navigation */}
         <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
-          {navigationLinks.map((link) => {
+          {navigationLinks.filter((link) => !link.mobileOnly).map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
@@ -175,7 +177,7 @@ export function Header() {
               <X className="size-6" aria-hidden="true" />
             </button>
           </Container>
-          <nav aria-label="Mobile navigation" className="flex flex-1 flex-col gap-4 overflow-y-auto p-6">
+          <nav aria-label="Mobile navigation" className="flex flex-1 flex-col gap-1.5 overflow-y-auto overscroll-contain px-5 py-4">
             {navigationLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
@@ -193,9 +195,17 @@ export function Header() {
                 </Link>
               );
             })}
+            <a
+              href={getWhatsAppLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-11 shrink-0 items-center py-2 text-lg font-bold text-whatsapp"
+            >
+              WhatsApp
+            </a>
           </nav>
 
-          <div className="shrink-0 p-6 border-t border-border-light bg-secondary-bg flex flex-col gap-4">
+          <div className="shrink-0 px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-border-light bg-secondary-bg flex flex-col gap-2">
             <Link
               href="/request-quote"
               className="flex h-12 w-full items-center justify-center rounded-md bg-primary px-6 text-base font-semibold text-white shadow-sm transition-colors hover:bg-primary-hover"

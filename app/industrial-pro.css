@@ -366,7 +366,7 @@
 @media (max-width: 680px) {
   .pro-hero {
     align-items: flex-end;
-    min-height: min(720px, calc(100svh - 61px));
+    min-height: clamp(380px, 65svh, 555px);
   }
   .pro-hero img {
     object-position: 67% 37%;
@@ -375,11 +375,11 @@
     background: linear-gradient(0deg,#08162b 0%,#08162bfa 20%,#08162bd7 43%,#08162b5c 73%,#08162b11 100%);
   }
   .pro-hero-content {
-    padding-block: clamp(160px, 27svh, 245px) 44px;
+    padding-block: clamp(96px, 19svh, 180px) 28px;
   }
   .pro-hero h1 {
-    font-size: clamp(2.75rem, 10.4vw, 3.65rem);
-    margin: 12px 0 14px;
+    font-size: clamp(2.25rem, 9.6vw, 3.35rem);
+    margin: 10px 0 12px;
   }
   .pro-hero-break {
     display: none;
@@ -388,10 +388,24 @@
     margin-top: 19px;
   }
   .pro-hero .pro-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    max-width: 355px;
     gap: 8px;
   }
+  .pro-hero-content > p:not(.kicker) {
+    line-height: 1.5;
+  }
+  .pro-hero h1 {
+    text-wrap: balance;
+  }
+  .pro-products, .pro-brands {
+    padding-block: 36px;
+  }
   .industrial-pro .pro-hero .pro-primary, .pro-hero .pro-outline {
-    padding-inline: 11px;
+    padding-inline: 6px;
+    gap: 5px;
     font-size: .82rem;
   }
   .pro-section-intro, .pro-print-feature, .pro-category-columns, .pro-credibility-layout, .pro-brand-layout, .pro-contact-layout {
@@ -423,6 +437,12 @@
     border-left: 0;
     border-top: 1px solid #7292bb;
     padding: 14px 0 0;
+  }
+}
+
+@media (max-width: 359px) {
+  .pro-hero .pro-actions a span[aria-hidden="true"] {
+    display: none;
   }
 }
 

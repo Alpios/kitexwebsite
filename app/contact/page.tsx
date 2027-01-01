@@ -52,7 +52,7 @@ export default function ContactPage() {
                   <CardContent className="pt-6 flex flex-col gap-3">
                     <Phone className="size-6 text-primary" />
                     <h3 className="font-bold text-sm text-foreground">Phone</h3>
-                    <a href={`tel:${COMPANY.phoneRaw}`} className="text-xs text-gray-500 hover:text-primary transition-colors">
+                    <a href={`tel:${COMPANY.phoneRaw}`} className="max-sm:flex max-sm:min-h-11 max-sm:items-center text-xs text-gray-500 hover:text-primary transition-colors">
                       {COMPANY.phone}
                     </a>
                   </CardContent>
@@ -62,7 +62,7 @@ export default function ContactPage() {
                   <CardContent className="pt-6 flex flex-col gap-3">
                     <Mail className="size-6 text-primary" />
                     <h3 className="font-bold text-sm text-foreground">Email</h3>
-                    <a href={`mailto:${COMPANY.email}`} className="text-xs text-gray-500 hover:text-primary transition-colors">
+                    <a href={`mailto:${COMPANY.email}`} className="max-sm:flex max-sm:min-h-11 max-sm:items-center text-xs text-gray-500 hover:text-primary transition-colors">
                       {COMPANY.email}
                     </a>
                   </CardContent>
@@ -77,7 +77,7 @@ export default function ContactPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`WhatsApp ${COMPANY.whatsappDisplay}`}
-                      className="text-xs font-bold text-whatsapp hover:underline"
+                      className="max-sm:flex max-sm:min-h-11 max-sm:items-center text-xs font-bold text-whatsapp hover:underline"
                     >
                       {COMPANY.whatsappDisplay}
                     </a>
@@ -121,7 +121,7 @@ export default function ContactPage() {
                       <Phone className="size-5 text-primary shrink-0 mt-0.5" />
                       <div>
                         <strong className="block text-foreground text-xs font-bold uppercase tracking-wider mb-0.5">Phone Number</strong>
-                        <a href={`tel:${COMPANY.phoneRaw}`} className="text-gray-600 hover:text-primary transition-colors">
+                        <a href={`tel:${COMPANY.phoneRaw}`} className="max-sm:flex max-sm:min-h-11 max-sm:items-center text-gray-600 hover:text-primary transition-colors">
                           {COMPANY.phone}
                         </a>
                       </div>
@@ -131,7 +131,7 @@ export default function ContactPage() {
                       <Mail className="size-5 text-primary shrink-0 mt-0.5" />
                       <div>
                         <strong className="block text-foreground text-xs font-bold uppercase tracking-wider mb-0.5">Business Email</strong>
-                        <a href={`mailto:${COMPANY.email}`} className="text-gray-600 hover:text-primary transition-colors">
+                        <a href={`mailto:${COMPANY.email}`} className="max-sm:flex max-sm:min-h-11 max-sm:items-center text-gray-600 hover:text-primary transition-colors">
                           {COMPANY.email}
                         </a>
                       </div>
@@ -146,7 +146,7 @@ export default function ContactPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`WhatsApp ${COMPANY.whatsappDisplay}`}
-                          className="text-gray-600 hover:text-whatsapp transition-colors"
+                          className="max-sm:flex max-sm:min-h-11 max-sm:items-center text-gray-600 hover:text-whatsapp transition-colors"
                         >
                           {COMPANY.whatsappDisplay}
                         </a>

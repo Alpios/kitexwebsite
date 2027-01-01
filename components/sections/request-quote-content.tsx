@@ -175,7 +175,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
 
   return (
     <Card className="border border-border-light shadow-sm bg-white">
-      <CardHeader className="border-b border-border-light/50 pb-6 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <CardHeader className="border-b border-border-light/50 max-sm:px-4 max-sm:py-4 pb-6 mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <CardTitle className="text-xl font-bold text-primary flex items-center gap-2">
           <ClipboardCopy className="size-5" />
           <span>Spare Parts RFQ Form</span>
@@ -183,7 +183,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
 
       </CardHeader>
 
-      <CardContent>
+      <CardContent className="max-sm:px-4 max-sm:pb-4">
         <div role="status" className="sr-only">
           {isSubmitting && "Submitting Request..."}
         </div>
@@ -250,7 +250,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
                     disabled={isSubmitting}
                     value={formData.name}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-11 sm:h-10 min-w-0 px-3 border border-slate-500 rounded-sm text-base sm:text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="John Doe"
                   />
                   {fieldFeedback("name")}
@@ -268,7 +268,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
                     disabled={isSubmitting}
                     value={formData.company}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-11 sm:h-10 min-w-0 px-3 border border-slate-500 rounded-sm text-base sm:text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="Industrial Solutions Co."
                   />
                 </div>
@@ -289,7 +289,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
                     disabled={isSubmitting}
                     value={formData.email}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-11 sm:h-10 min-w-0 px-3 border border-slate-500 rounded-sm text-base sm:text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="procurement@company.com"
                   />
                   {fieldFeedback("email")}
@@ -307,7 +307,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
                     disabled={isSubmitting}
                     value={formData.phone}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-11 sm:h-10 min-w-0 px-3 border border-slate-500 rounded-sm text-base sm:text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder={COMPANY.whatsappDisplay}
                   />
                 </div>
@@ -333,7 +333,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
                       setWhatsAppHref(null);
                       setCategory(findProductCategory(event.target.value)?.slug ?? "");
                     }}
-                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-11 sm:h-10 min-w-0 px-3 border border-slate-500 rounded-sm text-base sm:text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                   >
                     <option value="">Select a Category (Optional)</option>
                     {productCategories.map((cat) => (
@@ -342,6 +342,11 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
                       </option>
                     ))}
                   </select>
+                  {categoryTitle.length > 30 && (
+                    <p aria-hidden="true" className="text-sm leading-snug text-gray-600 sm:hidden">
+                      {categoryTitle}
+                    </p>
+                  )}
                 </div>
 
                 <div className="flex flex-col gap-1.5">
@@ -355,7 +360,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
                     disabled={isSubmitting}
                     value={formData.productName}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-11 sm:h-10 min-w-0 px-3 border border-slate-500 rounded-sm text-base sm:text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="e.g. Ball Bearing, Pneumatic Cylinder"
                   />
                 </div>
@@ -371,7 +376,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
                     disabled={isSubmitting}
                     value={formData.partNumber}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-11 sm:h-10 min-w-0 px-3 border border-slate-500 rounded-sm text-base sm:text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="e.g. 6204-2RSH, DSBC-50-100"
                   />
                 </div>
@@ -387,7 +392,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
                     disabled={isSubmitting}
                     value={formData.manufacturer}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-11 sm:h-10 min-w-0 px-3 border border-slate-500 rounded-sm text-base sm:text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="e.g. SKF, Festo, Siemens"
                   />
                 </div>
@@ -403,7 +408,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
                     disabled={isSubmitting}
                     value={formData.machineModel}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
+                    className="h-11 sm:h-10 min-w-0 px-3 border border-slate-500 rounded-sm text-base sm:text-sm focus:border-primary bg-white text-foreground disabled:bg-gray-100"
                     placeholder="e.g. machine model from the nameplate"
                   />
                 </div>
@@ -421,7 +426,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
                     disabled={isSubmitting}
                     value={formData.quantity}
                     onChange={handleChange}
-                    className="h-10 px-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground w-full"
+                    className="h-11 sm:h-10 min-w-0 px-3 border border-slate-500 rounded-sm text-base sm:text-sm focus:border-primary bg-white text-foreground w-full"
                   />
                   {fieldFeedback("quantity")}
                 </div>
@@ -443,7 +448,7 @@ function QuoteForm({ initialCategory }: { initialCategory: ProductCategorySlug |
                   value={formData.partDetails}
                   onChange={handleChange}
                   rows={5}
-                  className="p-3 border border-slate-500 rounded-sm text-sm focus:border-primary bg-white text-foreground resize-none disabled:bg-gray-100"
+                  className="p-3 border border-slate-500 rounded-sm text-base sm:text-sm focus:border-primary bg-white text-foreground resize-none disabled:bg-gray-100"
                   placeholder="Describe your required spare parts, specifications, dimensional details, or urgent delivery requirements..."
                 />
                 {fieldFeedback("partDetails")}

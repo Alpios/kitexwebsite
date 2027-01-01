@@ -1,8 +1,5 @@
-"use client";
-
 import * as React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   CheckCircle2,
   ArrowRight,
@@ -51,43 +48,31 @@ export function ProductsContent() {
     <div className="font-sans">
       
       {/* 1. Hero Section */}
-      <Section variant="secondary" padding="lg" className="relative overflow-hidden border-b border-border-light bg-secondary-bg">
+      <Section variant="secondary" padding="lg" className="relative max-sm:py-9 overflow-hidden border-b border-border-light bg-secondary-bg">
         <div className="absolute inset-0 pointer-events-none opacity-20" aria-hidden="true">
           <div className="absolute top-0 right-1/4 w-[1px] h-full bg-gray-200" />
           <div className="absolute top-0 left-2/4 w-[1px] h-full bg-gray-200" />
           <div className="absolute top-1/3 left-0 w-full h-[1px] bg-gray-200" />
         </div>
-        <Container className="relative z-10 text-center max-w-4xl mx-auto space-y-6">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
+        <Container className="relative z-10 text-center max-w-4xl mx-auto space-y-4 sm:space-y-6">
+          <div
             className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 border border-blue-100 text-primary text-xs font-bold uppercase tracking-wider rounded-sm"
           >
             <PackageOpen className="size-3.5" />
             <span>Product Portfolio</span>
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-foreground"
+          </div>
+          <h1
+            className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-foreground"
           >
             Industrial Spare Parts
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+          </h1>
+          <p
             className="text-base sm:text-lg text-gray-500 leading-relaxed max-w-2xl mx-auto"
           >
             KITEX TRADING supplies genuine and high-quality compatible industrial spare parts for a wide range of industries across Qatar. Our extensive sourcing network helps customers obtain reliable components for maintenance, repair, and industrial operations.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center pt-2"
+          </p>
+          <div
+            className="flex flex-col sm:flex-row gap-2.5 sm:gap-4 justify-center pt-2"
           >
             <Button href="#catalog" size="lg" variant="primary">
               Browse Catalog
@@ -96,7 +81,7 @@ export function ProductsContent() {
             <Button href="/request-quote" size="lg" variant="outline" className="bg-white">
               Request a Quote
             </Button>
-          </motion.div>
+          </div>
         </Container>
       </Section>
 
@@ -148,7 +133,7 @@ export function ProductsContent() {
                     alt="KITEX TRADING precision bearings, mechanical couplings, and seals"
                     fill
                     className="object-cover object-center"
-                    sizes="(max-w-768px) 100vw, 420px"
+                    sizes="(max-width: 452px) calc(100vw - 60px), 392px"
                   />
                 </div>
               </div>
@@ -161,7 +146,7 @@ export function ProductsContent() {
       {/* 3. Merged Premium Product Catalog Grid Section */}
       <Section variant="secondary" padding="lg" id="catalog" className="scroll-mt-24 bg-secondary-bg border-t border-border-light">
         <Container>
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-16 space-y-4">
             <span className="text-xs font-bold tracking-wider uppercase text-primary px-3 py-1 bg-blue-50 border border-blue-100 rounded-sm">
               PRODUCT CATALOG
             </span>
@@ -174,31 +159,42 @@ export function ProductsContent() {
             </p>
           </div>
 
+          <details className="mb-5 rounded-sm border border-border-light bg-white px-4 sm:hidden">
+            <summary className="cursor-pointer py-3 text-sm font-semibold text-foreground">
+              Jump to a product category
+            </summary>
+            <ul className="border-t border-border-light pb-2">
+              {productCategories.map((item) => (
+                <li key={item.slug}>
+                  <a href={`#${item.slug}`} className="flex min-h-11 items-center py-2 text-sm font-medium text-primary">
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+
           {/* 3-Column Responsive Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {productCategories.map((item, idx) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 max-w-6xl mx-auto">
+            {productCategories.map((item) => {
               const IconComponent = iconMap[item.iconName] || Wind;
               return (
-                <motion.div
+                <div
                   key={item.id}
                   id={item.slug}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.4, delay: 0.02 * idx }}
-                  whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                  className="flex group scroll-mt-24"
+                  tabIndex={-1}
+                  className="flex group scroll-mt-24 motion-safe:transition-transform motion-safe:hover:-translate-y-1"
                 >
                   <Card className="flex flex-col flex-1 border border-border-light shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden bg-white rounded-sm h-full">
                     
                     {/* Category Image Container */}
-                    <div className="relative h-44 w-full overflow-hidden bg-gray-50 border-b border-border-light">
+                    <div className="relative h-36 sm:h-44 w-full overflow-hidden bg-gray-50 border-b border-border-light">
                       <Image
                         src={item.image}
                         alt={`${item.title} supplied by KITEX TRADING`}
                         fill
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-300 filter brightness-95"
-                        sizes="(max-w-768px) 100vw, (max-w-1200px) 50vw, 380px"
+                        sizes="(max-width: 639px) calc(100vw - 34px), (max-width: 1023px) 50vw, 380px"
                       />
                       {/* Blue Tint Overlay on Hover */}
                       <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -213,14 +209,14 @@ export function ProductsContent() {
 
                     {/* Content Container */}
                     <CardHeader className="pt-5 pb-2">
-                      <CardTitle className="text-base font-bold text-foreground min-h-[48px] flex items-center">
+                      <CardTitle className="text-base leading-snug font-bold text-foreground sm:min-h-[48px] flex items-center">
                         {item.title}
                       </CardTitle>
                     </CardHeader>
                     
                     <CardContent className="flex-1 flex flex-col justify-between pt-0 pb-5">
                       {/* Concise 20-35 Word Description */}
-                      <p className="text-xs text-gray-500 leading-relaxed font-sans mb-6 min-h-[64px]">
+                      <p className="text-sm sm:text-xs text-gray-500 leading-relaxed font-sans mb-4 sm:mb-6 sm:min-h-[64px]">
                         {item.shortDescription}
                       </p>
                       
@@ -230,7 +226,7 @@ export function ProductsContent() {
                           href={`/request-quote?category=${item.slug}`}
                           size="sm"
                           variant="primary"
-                          className="w-full text-xs font-bold py-2 h-auto text-center justify-center"
+                          className="w-full max-sm:min-h-11 text-sm sm:text-xs font-bold py-2 h-auto text-center justify-center"
                         >
                           Request Quote
                         </Button>
@@ -238,7 +234,7 @@ export function ProductsContent() {
                     </CardContent>
 
                   </Card>
-                </motion.div>
+                </div>
               );
             })}
           </div>
