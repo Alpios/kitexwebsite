@@ -7,14 +7,25 @@ import { productCategories, type ProductCategorySlug } from "@/data/products";
 const descriptions: Record<ProductCategorySlug, string> = {
   "printing-packaging-spares": "Rollers, grippers, suction cups and sealing parts for printing, converting and packaging lines.",
   "industrial-blades": "Slitting blades, doctor blades and cut-off knives for paper, film and foil.",
-  "pneumatic-cylinders-valves": "Cylinders, valves and air preparation components for automated equipment.",
-  "motors-drives": "Industrial motors, servo systems and variable frequency drives.",
-  sensors: "Proximity sensors, photoelectric sensors and encoders for industrial automation.",
-  "cooling-fans-blowers": "Axial fans and centrifugal blowers for machinery and electrical cabinets.",
-  "bearings-cam-followers": "Ball bearings, roller bearings and cam followers for rotating equipment.",
-  belts: "Timing, V and conveyor belts for drives and material handling systems.",
-  "seals-orings": "Mechanical seals, oil seals, O-rings and gaskets for pumps and hydraulic equipment.",
-  "pump-spare-parts": "Impellers, seal assemblies, wear rings and other replacement pump components.",
+  "pneumatic-cylinders-valves": "Pneumatic cylinders, solenoid valves, air regulators and pneumatic accessories.",
+  "motors-drives": "AC and DC motors, servo motors, servo drives, frequency inverters and soft starters.",
+  sensors: "Proximity sensors, photoelectric sensors, optical rotary encoders, ultrasonic distance sensors and temperature controllers.",
+  "cooling-fans-blowers": "Industrial cooling fans, centrifugal blowers, cabinet ventilation fans and heat extraction units.",
+  "bearings-cam-followers": "Deep groove ball bearings, spherical roller bearings, tapered roller bearings, needle roller bearings and stud-type cam followers.",
+  belts: "Rubber and polyurethane timing belts, V-belts, ribbed belts, flat transmission belts and conveyor belts.",
+  "seals-orings": "Mechanical pump seals, rotary shaft oil seals, Viton and NBR O-rings, hydraulic wiper seals and custom gaskets.",
+  "pump-spare-parts": "Pump impellers, mechanical shaft seals, wear rings, casing gaskets, carbon vanes and pump overhaul kits.",
+};
+
+const homepageTitles: Partial<Record<ProductCategorySlug, string>> = {
+  "pneumatic-cylinders-valves": "Pneumatic Cylinders and Valves",
+  "motors-drives": "Motors & Drives",
+  "sensors": "Sensors",
+  "cooling-fans-blowers": "Cooling Fans & Blowers",
+  "bearings-cam-followers": "Bearings & Cam Followers",
+  "belts": "Industrial Belts",
+  "seals-orings": "Industrial Seals & O-Rings",
+  "pump-spare-parts": "Industrial Pump Spare Parts",
 };
 
 const categoryGroups = [
@@ -67,7 +78,7 @@ export function IndustrialProHome() {
           <h3>{title}</h3>
           <ul>{categories.map((slug) => <li key={slug}>
             <Link href={quoteFor(slug)}>
-              <span><strong>{productCategories.find((category) => category.slug === slug)?.title}</strong><span className="pro-category-description">{descriptions[slug]}</span></span>
+              <span><strong>{homepageTitles[slug] ?? productCategories.find((category) => category.slug === slug)?.title}</strong><span className="pro-category-description">{descriptions[slug]}</span></span>
               <span className="pro-category-arrow" aria-hidden="true">↗</span>
             </Link>
           </li>)}</ul>
